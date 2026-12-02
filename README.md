@@ -19,7 +19,7 @@
 | 项目 | 我的角色 | 仓库内位置 |
 |---|---|---|
 | Agent 验收台 | 产品负责人（原创项目） | 案例 `projects/agent-acceptance.md` · 原型 `projects/agent-acceptance/build/` · 源码 `projects/agent-acceptance/` |
-| AI 家教 · BloomTutor 二次产品化 | 产品设计（开源二创） | 案例 `projects/ai-tutor.md` · PRD `assets/ai-tutor-prd.docx` · 能力验收表 `assets/ai-tutor-acceptance.xlsx` |
+| AI 家教 · BloomTutor 二次产品化 | 产品设计 | 案例 `projects/ai-tutor.md` · PRD `assets/ai-tutor-prd.docx` · 能力验收表 `assets/ai-tutor-acceptance.xlsx` |
 | 电商与 HarmonyOS 质量项目 | 业务梳理 / 需求评审 | `projects/quality-projects.md` |
 
 ## 产品亮点
