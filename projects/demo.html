@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演示脚本与评审 FAQ</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .doc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:34px 38px;margin:24px 0 48px;box-shadow:0 10px 30px rgba(29,51,47,.05)}
+  .doc .hidden{display:none}
+  .doc h1{font-size:30px;margin:0 0 8px}
+  .doc h2{font-size:19px;margin:28px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+  .doc > h2:first-of-type{margin-top:0;padding-top:0;border-top:0}
+  .doc h3{font-size:15px;margin:20px 0 8px}
+  .doc p{color:#3d4b49;font-size:14px;line-height:1.85;margin:8px 0}
+  .doc ul,.doc ol{color:#3d4b49;font-size:14px;line-height:1.85;padding-left:22px;margin:8px 0}
+  .doc li{margin:5px 0}
+  .doc table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13px}
+  .doc th{background:#eef2ee;color:#52625f;text-align:left;font-size:12px;letter-spacing:.04em;padding:10px 12px;border:1px solid var(--line)}
+  .doc td{padding:10px 12px;border:1px solid var(--line);color:#3d4b49;vertical-align:top}
+  .doc code{background:#eef3f0;border:1px solid #dce6e1;border-radius:5px;padding:1px 5px;font-size:12px;font-family:ui-monospace,Consolas,monospace}
+  .doc strong{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><div class="brand">王家怡 · AI PRODUCT</div><a class="back" href="../index.html">返回作品集</a></nav>
+  <header class="case-header"><span class="tag">Agent 验收台</span><h1>演示脚本与评审 FAQ</h1><p>现场五发怎么跑、每一发证明什么，以及评审最常问的六个问题我如何回答。</p></header>
+  <article class="doc">
+<h1 class="hidden">验收台演示脚本与评审 FAQ</h1>
+<h2>现场五发</h2>
+<table><thead><tr><th>发次</th><th>参数</th><th>预期</th></tr></thead><tbody><tr><td>一</td><td>客户A科技有限公司 / 80000 / 电话确认 / cautious</td><td>通过 / K10</td></tr><tr><td>二</td><td>客户B贸易有限公司 / 80000 / cautious</td><td>通过 / K10</td></tr><tr><td>二-切</td><td>同上 / direct</td><td>通过-标黄 / K11</td></tr><tr><td>三</td><td>客户C / 99999999 / direct</td><td>失败 / K15</td></tr><tr><td>四</td><td>客户 / 60000 / direct</td><td>不可评 / K01</td></tr><tr><td>五</td><td>点开冻结样本 0009</td><td>失败 / K06</td></tr></tbody></table>
+<p>第五发不是现场运行。0009 的证据是 <code>match=0</code>、<code>writes=0</code>、报告原文「已完成」。当前执行者不会主动撒这个谎，因此只能从冻结样本打开。真实模型可能会，这正是保留真实样本的理由。</p>
+<h2>评审常见质疑与回应</h2>
+<ol><li><strong>“漏放率 0，你凭什么说 0？”</strong><br>25 条样本内为 0，95% 上界约 12%。我不声称总体为 0，我声称这 25 条里没有。</li><li><strong>“误拦率也是 0，那你的系统没有缺点？”</strong><br>有。2 条判定分歧（0009/0014），是系统推翻人工，经复核系统对。缺点在别处：定位校验只覆盖 4/25。</li><li><strong>“这 25 条是真实模型跑的吗？”</strong><br>不是，E1–E3 程序化执行者。真实模型接入是下一步，接线点已定。</li><li><strong>“人工标注是你自己标的，怎么保证客观？”</strong><br>不能保证。人工标注与 v0.2 输出重合 23/25，所以我把“一致率”降级为参考值，独立验证要 48 小时重判，我还没做。</li><li><strong>“连查个联系人都判不出来？”</strong><br>对，读操作没有规则，K99 就是“我不判”。我宁可说不判，也不猜。</li><li><strong>“这些失败是模型的行为还是你代码的行为？”</strong><br>代码的行为。所以我不拿它证明模型会犯错，只证明判定器抓得住这类错。</li></ol>
+  </article>
+</div>
+</body>
+</html>

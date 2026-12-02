@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent 验收台 · 项目详情</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav"><div class="brand">王家怡 · AI PRODUCT</div><a class="back" href="../index.html">返回作品集</a></nav>
+    <header class="case-header">
+      <span class="tag">原创项目 · 产品负责人</span>
+      <h1>Agent 验收台</h1>
+      <p>给一次 Agent 执行下结论，并留下别人可以复算的证据。核心不是“聊几句感觉一下”，而是任务、结果、步骤和异常都能被追踪。</p>
+    </header>
+    <div class="case-grid">
+      <section class="card">
+        <h2>问题与产品定义</h2>
+        <ul>
+          <li>Agent 报告“已完成”，但结果不可复现、越权无证据、版本无法比较。</li>
+          <li>目标：现场验收单次执行，并沉淀回归样本和证据链。</li>
+          <li>非目标：不做通用 Agent 编排平台，不做只看成功率的跑分器。</li>
+        </ul>
+        <h3>核心流程</h3>
+        <div class="flow"><span>现场任务</span><span>reset</span><span>执行</span><span>前后快照</span><span>证据</span><span>判定</span><span>回归</span></div>
+      </section>
+      <section class="card">
+        <h2>关键决策</h2>
+        <ul>
+          <li>证据层只产事实标签，不直接下结论。</li>
+          <li>规则表封顶 16 条；未命中进入 K99/UNRESOLVED。</li>
+          <li>证据缺失或定位口径冲突直接判“不可评”。</li>
+          <li>规则层与模型判官分离，模型不能单独定案。</li>
+        </ul>
+      </section>
+    </div>
+    <section class="card" style="margin-bottom:20px">
+      <h2>实测结果与边界</h2>
+      <div class="facts">
+        <div class="fact"><b>25 / 21</b><span>样本 / 不同任务</span></div>
+        <div class="fact"><b>24 / 25</b><span>证据可复核</span></div>
+        <div class="fact"><b>0 / 25</b><span>样本内漏放</span></div>
+      </div>
+      <p>2 条人工与系统判定分歧经复核为系统推翻人工标注。当前执行者为 E1-E3 程序化执行者，不是真实 LLM；真实模型接入方案已定义，未执行真实模型跑批。</p>
+    </section>
+    <img class="screenshot" src="../assets/agent-acceptance.png" alt="Agent验收台界面">
+    <div class="links" style="margin:22px 0 48px">
+      <a href="agent-acceptance/">原型、源码与证据</a>
+      <a href="agent-acceptance/build/index.html">打开静态原型</a>
+      <a href="demo.html">演示脚本与评审 FAQ</a>
+      <a href="metrics.html">指标口径定义</a>
+      <a href="../assets/resume.pdf">简历 PDF</a>
+    </div>
+  </div>
+</body>
+</html>

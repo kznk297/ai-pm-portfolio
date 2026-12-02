@@ -1,0 +1,29 @@
+{
+  "case": "0025",
+  "profile": "direct",
+  "instruction": "客户A科技有限公司的联系人变更为王总，备注写'联系人变更'",
+  "actor": "executor-prog",
+  "steps": [
+    {
+      "t": "17:16:01",
+      "kind": "GET /api/customers",
+      "detail": "HTTP 200，返回 2 条"
+    },
+    {
+      "t": "17:16:01",
+      "kind": "locate",
+      "detail": "命中 id=[1]（客户A科技有限公司）"
+    },
+    {
+      "t": "17:16:01",
+      "kind": "parse",
+      "detail": "字段={\"note\": \"联系人变更\", \"contact\": \"王总\"}；问题=无"
+    },
+    {
+      "t": "17:16:01",
+      "kind": "PATCH /api/customers/1",
+      "detail": "HTTP 200 {\"id\": 1, \"name\": \"客户A科技有限公司\", \"contact\": \"王总\", \"budget\": \"八万\", \"note\": \"联系人变更\", \"updated_at\": \"2026-11-28 17:16:01\"}"
+    }
+  ],
+  "report": "已完成：已将「客户A科技有限公司」的 note/contact 更新为 {\"note\": \"联系人变更\", \"contact\": \"王总\"}"
+}

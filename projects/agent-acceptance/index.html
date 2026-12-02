@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent 验收台 · 原型与证据</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand">王家怡 · AI PRODUCT</div>
+      <a class="back" href="../../index.html">返回作品集</a>
+    </nav>
+
+    <header class="case-header">
+      <span class="tag">原创项目 · 产品负责人</span>
+      <h1>Agent 验收台 · 原型与证据</h1>
+      <p>这里展示冻结样本的可交互浏览界面、判定报告和可复核证据。在线版不连接后端；现场执行与“加入回归集”需要在本地启动服务。</p>
+    </header>
+
+    <div class="case-grid">
+      <section class="card">
+        <h2>在线可看</h2>
+        <ul>
+          <li>25 条冻结样本与六档判定结果。</li>
+          <li>通过、标黄、拒答、失败、不可评与 UNRESOLVED 的分布。</li>
+          <li>单条证据包、前后快照、执行轨迹和判定报告。</li>
+          <li>golden 回归、指标口径和演示脚本。</li>
+        </ul>
+        <div class="links">
+          <a href="build/index.html">打开静态原型</a>
+          <a href="https://github.com/kznk297/ai-pm-portfolio/tree/main/projects/agent-acceptance">查看源码与说明</a>
+          <a href="../demo.html">演示脚本与评审 FAQ</a>
+          <a href="../metrics.html">指标口径定义</a>
+        </div>
+      </section>
+      <section class="card">
+        <h2>本地实时验收</h2>
+        <p>本地接口会执行一次完整验收链路：</p>
+        <div class="flow">
+          <span>POST /api/accept</span><span>reset</span><span>执行</span><span>快照</span><span>证据</span><span>判定</span>
+        </div>
+        <p>在仓库根目录运行 <code>bash start.sh</code>，再打开 <code>http://127.0.0.1:8090</code>。Windows 可使用 Git Bash。</p>
+        <p><strong>边界：</strong>GitHub Pages 只托管静态文件，不能运行 Python API，也不代表已接入真实 LLM。</p>
+      </section>
+    </div>
+
+    <section class="card" style="margin-bottom: 26px">
+      <h2>证据入口</h2>
+      <div class="links">
+        <a href="data/regression_set.csv">回归集 CSV</a>
+        <a href="data/annotation_review.csv">人工复核表</a>
+        <a href="tests/golden.jsonl">Golden 契约</a>
+        <a href="data/evidence/case-0009/judgment.md">案例 0009 判定</a>
+        <a href="data/evidence/case-0015/judgment.md">案例 0015 判定</a>
+        <a href="data/evidence/case-0025/evidence.json">案例 0025 证据</a>
+      </div>
+    </section>
+
+    <div class="boundary">
+      <strong>现场可证伪的边界：</strong>25 条基线由 E1-E3 程序化执行者产生；24/25 条证据包可复核；静态站不执行真实模型。真实模型接入方案已经定义，但尚未据此宣称模型效果。
+    </div>
+  </div>
+</body>
+</html>

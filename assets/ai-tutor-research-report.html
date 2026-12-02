@@ -1,0 +1,2006 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>知岛 NLand｜需求洞察与分析</title>
+  <style>
+    :root {
+      --bg: #f3f0e7;
+      --surface: #fbf8f1;
+      --surface-strong: #ffffff;
+      --ink: #17342f;
+      --ink-soft: #53645f;
+      --line: rgba(23, 52, 47, 0.14);
+      --line-strong: rgba(23, 52, 47, 0.28);
+      --accent: #147f6d;
+      --accent-strong: #0c5f52;
+      --accent-soft: #dceee8;
+      --warm: #d77e3e;
+      --warm-soft: #f7e2d1;
+      --danger: #b44d48;
+      --danger-soft: #f5dcd9;
+      --yellow: #e5b84c;
+      --shadow: 0 18px 50px rgba(33, 48, 43, 0.08);
+      --radius: 22px;
+      --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1715;
+        --surface: #14221f;
+        --surface-strong: #192a26;
+        --ink: #e7f0ec;
+        --ink-soft: #9eafa9;
+        --line: rgba(226, 241, 235, 0.13);
+        --line-strong: rgba(226, 241, 235, 0.25);
+        --accent: #58bea7;
+        --accent-strong: #88d8c6;
+        --accent-soft: #183b34;
+        --warm: #f0a064;
+        --warm-soft: #432d21;
+        --danger: #ee847b;
+        --danger-soft: #462522;
+        --yellow: #f0c764;
+        --shadow: 0 18px 60px rgba(0, 0, 0, 0.26);
+      }
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f3f0e7;
+      --surface: #fbf8f1;
+      --surface-strong: #ffffff;
+      --ink: #17342f;
+      --ink-soft: #53645f;
+      --line: rgba(23, 52, 47, 0.14);
+      --line-strong: rgba(23, 52, 47, 0.28);
+      --accent: #147f6d;
+      --accent-strong: #0c5f52;
+      --accent-soft: #dceee8;
+      --warm: #d77e3e;
+      --warm-soft: #f7e2d1;
+      --danger: #b44d48;
+      --danger-soft: #f5dcd9;
+      --yellow: #e5b84c;
+      --shadow: 0 18px 50px rgba(33, 48, 43, 0.08);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0e1715;
+      --surface: #14221f;
+      --surface-strong: #192a26;
+      --ink: #e7f0ec;
+      --ink-soft: #9eafa9;
+      --line: rgba(226, 241, 235, 0.13);
+      --line-strong: rgba(226, 241, 235, 0.25);
+      --accent: #58bea7;
+      --accent-strong: #88d8c6;
+      --accent-soft: #183b34;
+      --warm: #f0a064;
+      --warm-soft: #432d21;
+      --danger: #ee847b;
+      --danger-soft: #462522;
+      --yellow: #f0c764;
+      --shadow: 0 18px 60px rgba(0, 0, 0, 0.26);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(20, 127, 109, 0.10), transparent 34rem),
+        linear-gradient(180deg, var(--bg), var(--bg));
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--surface-strong);
+      font-family: var(--serif);
+      font-size: 17px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-btn,
+    .text-btn {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      border-radius: 999px;
+      padding: 0 15px;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .icon-btn:hover,
+    .text-btn:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      padding: clamp(34px, 6vw, 72px);
+      background:
+        radial-gradient(circle at 80% 20%, rgba(248, 220, 166, 0.25), transparent 18rem),
+        linear-gradient(135deg, #103a34 0%, #14594d 58%, #1b735f 100%);
+      color: #f7f3e8;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.17) 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "需求不是功能清单，而是待验证的因果判断。";
+      position: absolute;
+      right: -20px;
+      bottom: -12px;
+      font-family: var(--serif);
+      font-size: clamp(20px, 4vw, 48px);
+      color: rgba(255, 255, 255, 0.07);
+      white-space: nowrap;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      margin: 0 0 20px;
+      color: #cceadd;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 780px;
+      font-family: var(--serif);
+      font-size: clamp(44px, 8vw, 90px);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-title-en {
+      display: block;
+      margin-top: 14px;
+      color: rgba(247, 243, 232, 0.64);
+      font-family: var(--sans);
+      font-size: clamp(14px, 2vw, 18px);
+      font-weight: 400;
+      letter-spacing: 0.13em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    .hero-lead {
+      max-width: 670px;
+      margin-top: 30px;
+      color: rgba(247, 243, 232, 0.82);
+      font-size: clamp(17px, 2.3vw, 22px);
+      line-height: 1.6;
+    }
+
+    .hero-lead strong {
+      color: #ffe0a3;
+      font-weight: 700;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 28px;
+    }
+
+    .chip {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 7px 12px;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+    }
+
+    .metrics {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      margin: -22px auto 0;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .metric {
+      min-height: 128px;
+      padding: 23px;
+      background: var(--surface);
+    }
+
+    .metric-value {
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1;
+    }
+
+    .metric-label {
+      margin-top: 10px;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .metric-note {
+      margin-top: 8px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .section {
+      padding: 92px 0 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+      gap: 48px;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+
+    .section-kicker {
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(34px, 5vw, 54px);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .section-intro {
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+
+    .insight-quote {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 24px;
+      align-items: start;
+      padding: clamp(28px, 5vw, 52px);
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .quote-mark {
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: 88px;
+      line-height: 0.75;
+    }
+
+    .insight-quote p {
+      max-width: 900px;
+      font-family: var(--serif);
+      font-size: clamp(26px, 4vw, 46px);
+      line-height: 1.32;
+    }
+
+    .conflict-grid {
+      display: grid;
+      grid-template-columns: 1fr minmax(180px, 0.52fr) 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .persona-card {
+      min-height: 270px;
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .persona-card.child {
+      background:
+        linear-gradient(150deg, color-mix(in srgb, var(--warm-soft) 60%, var(--surface)), var(--surface));
+    }
+
+    .persona-card.parent {
+      background:
+        linear-gradient(150deg, color-mix(in srgb, var(--accent-soft) 60%, var(--surface)), var(--surface));
+    }
+
+    .persona-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .persona-name {
+      font-family: var(--serif);
+      font-size: 28px;
+    }
+
+    .persona-tag {
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: color-mix(in srgb, var(--surface-strong) 64%, transparent);
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .persona-goal {
+      margin-top: 26px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .persona-detail {
+      margin-top: 13px;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .tension {
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 12px;
+      min-height: 270px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .tension-ring {
+      display: grid;
+      place-items: center;
+      width: 118px;
+      height: 118px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: inset 0 0 0 10px color-mix(in srgb, var(--bg) 72%, transparent);
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: 20px;
+    }
+
+    .tension-label {
+      max-width: 150px;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .role-explorer {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 20px;
+      margin-top: 24px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .role-tabs {
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .role-tab {
+      min-height: 76px;
+      padding: 14px 16px;
+      border: 1px solid transparent;
+      border-radius: 15px;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .role-tab span {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .role-tab[aria-selected="true"] {
+      border-color: var(--line-strong);
+      background: var(--accent-soft);
+    }
+
+    .role-panel {
+      min-height: 250px;
+      padding: clamp(23px, 4vw, 38px);
+      border-radius: 17px;
+      background: var(--bg);
+    }
+
+    .role-panel-label {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .role-panel h3 {
+      max-width: 700px;
+      margin-top: 9px;
+      font-family: var(--serif);
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .role-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .role-fact {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .role-fact strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .role-fact p {
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .journey-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
+      gap: 24px;
+    }
+
+    .journey {
+      position: relative;
+      display: grid;
+      gap: 8px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .journey::before {
+      content: "";
+      position: absolute;
+      left: 49px;
+      top: 54px;
+      bottom: 54px;
+      width: 1px;
+      background: var(--line-strong);
+    }
+
+    .journey-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 15px;
+      align-items: center;
+      width: 100%;
+      min-height: 70px;
+      padding: 8px 13px 8px 8px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .journey-step:hover {
+      background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+    }
+
+    .journey-step[aria-pressed="true"] {
+      border-color: var(--line-strong);
+      background: var(--accent-soft);
+    }
+
+    .journey-num {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-left: 7px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: var(--surface);
+      font-family: var(--serif);
+      font-size: 15px;
+    }
+
+    .journey-copy strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .journey-copy span {
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .journey-detail {
+      min-height: 280px;
+      padding: 30px;
+      border-radius: var(--radius);
+      background: var(--accent-strong);
+      color: #f4fbf8;
+    }
+
+    .journey-detail .step-index {
+      color: #a8d9cc;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .journey-detail h3 {
+      margin-top: 12px;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .journey-detail p {
+      margin-top: 18px;
+      color: rgba(244, 251, 248, 0.8);
+      font-size: 14px;
+    }
+
+    .journey-detail .opportunity {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffe0a3;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .matrix-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 24px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .matrix {
+      position: relative;
+      min-height: 520px;
+      border-left: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+      background:
+        linear-gradient(to right, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px)),
+        linear-gradient(to top, transparent calc(50% - 0.5px), var(--line) 50%, transparent calc(50% + 0.5px));
+    }
+
+    .axis-x,
+    .axis-y {
+      position: absolute;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .axis-x {
+      left: 50%;
+      bottom: -34px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+
+    .axis-y {
+      left: -58px;
+      top: 50%;
+      transform: rotate(-90deg) translateX(-50%);
+      transform-origin: left top;
+      white-space: nowrap;
+    }
+
+    .quadrant {
+      position: absolute;
+      color: var(--ink-soft);
+      font-size: 11px;
+      opacity: 0.62;
+    }
+
+    .q1 { right: 16px; top: 12px; }
+    .q2 { left: 16px; top: 12px; }
+    .q3 { left: 16px; bottom: 12px; }
+    .q4 { right: 16px; bottom: 12px; }
+
+    .opportunity-bubble {
+      position: absolute;
+      transform: translate(-50%, 50%);
+      display: grid;
+      place-items: center;
+      min-width: 86px;
+      min-height: 86px;
+      padding: 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      background: var(--surface-strong);
+      box-shadow: 0 8px 24px rgba(25, 45, 39, 0.10);
+      cursor: pointer;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .opportunity-bubble.core {
+      background: var(--accent-soft);
+    }
+
+    .opportunity-bubble.watch {
+      background: var(--warm-soft);
+    }
+
+    .opportunity-bubble.risk {
+      border-style: dashed;
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .opportunity-bubble[aria-pressed="true"] {
+      outline: 3px solid color-mix(in srgb, var(--accent) 38%, transparent);
+      outline-offset: 4px;
+    }
+
+    .opportunity-detail {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      border-radius: 18px;
+      background: var(--bg);
+    }
+
+    .detail-status {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .opportunity-detail h3 {
+      margin-top: 17px;
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .opportunity-detail p {
+      margin-top: 14px;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .detail-prop {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .matrix-caption {
+      margin-top: 12px;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .evidence-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .evidence-tab {
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .evidence-tab[aria-selected="true"] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #f5fffb;
+    }
+
+    .evidence-panel {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--line);
+    }
+
+    .evidence-item {
+      min-height: 138px;
+      padding: 24px;
+      background: var(--surface);
+    }
+
+    .evidence-item .status {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .evidence-item h3 {
+      margin-top: 9px;
+      font-size: 17px;
+    }
+
+    .evidence-item p {
+      margin-top: 8px;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .loop {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: var(--accent-strong);
+      color: #f5fbf8;
+    }
+
+    .loop-step {
+      position: relative;
+      min-height: 145px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .loop-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      z-index: 1;
+      color: #bde4d9;
+      transform: translateY(-50%);
+    }
+
+    .loop-step span {
+      color: #9fd3c4;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .loop-step strong {
+      display: block;
+      margin-top: 15px;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .boundaries {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .boundary {
+      min-height: 135px;
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface);
+    }
+
+    .boundary span {
+      color: var(--warm);
+      font-family: var(--serif);
+      font-size: 28px;
+    }
+
+    .boundary strong {
+      display: block;
+      margin-top: 11px;
+      font-size: 14px;
+    }
+
+    .boundary p {
+      margin-top: 7px;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(330px, 0.9fr);
+      gap: 24px;
+    }
+
+    .timeline {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .day {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 18px;
+      padding: 19px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .day:first-child {
+      border-top: 0;
+      padding-top: 3px;
+    }
+
+    .day-num {
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: 25px;
+    }
+
+    .day strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .day p {
+      margin-top: 5px;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .gate {
+      padding: 26px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .gate-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .gate h3 {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 500;
+    }
+
+    .gate-progress {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 8px;
+      margin: 17px 0 20px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--line);
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+      transition: width 220ms ease;
+    }
+
+    .checks {
+      display: grid;
+      gap: 9px;
+    }
+
+    .check-row {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 11px;
+      align-items: start;
+      min-height: 42px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .check-row:first-child {
+      border-top: 0;
+    }
+
+    .check-row input {
+      width: 18px;
+      height: 18px;
+      margin: 3px 0 0;
+      accent-color: var(--accent);
+    }
+
+    .gate-state {
+      margin-top: 18px;
+      padding: 13px 15px;
+      border-radius: 13px;
+      background: var(--warm-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .decision {
+      min-height: 240px;
+      padding: 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .decision-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-family: var(--serif);
+      font-size: 20px;
+    }
+
+    .decision h3 {
+      margin-top: 22px;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .decision p {
+      margin-top: 10px;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    .final-note {
+      margin: 78px 0 46px;
+      padding: clamp(28px, 5vw, 52px);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(215, 126, 62, 0.18), transparent 18rem),
+        var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .final-note small {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .final-note p {
+      max-width: 930px;
+      margin-top: 15px;
+      font-family: var(--serif);
+      font-size: clamp(25px, 4vw, 42px);
+      line-height: 1.4;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 0 0 34px;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 900px) {
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section-head,
+      .journey-shell,
+      .matrix-wrap,
+      .plan-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .conflict-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tension {
+        min-height: 150px;
+      }
+
+      .role-explorer {
+        grid-template-columns: 1fr;
+      }
+
+      .role-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .role-tab {
+        min-height: 68px;
+      }
+
+      .loop {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .loop-step:not(:last-child)::after {
+        display: none;
+      }
+
+      .boundaries {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .shell {
+        width: min(100% - 22px, 1180px);
+      }
+
+      .brand span:last-child {
+        display: none;
+      }
+
+      .top-actions .text-btn:first-child {
+        display: none;
+      }
+
+      .hero {
+        border-radius: 22px;
+        padding: 32px 24px 40px;
+      }
+
+      .metrics {
+        margin-top: -14px;
+      }
+
+      .metric {
+        min-height: 116px;
+        padding: 18px;
+      }
+
+      .section {
+        padding-top: 68px;
+      }
+
+      .section-head {
+        gap: 14px;
+      }
+
+      .insight-quote {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+      .quote-mark {
+        font-size: 55px;
+      }
+
+      .role-facts {
+        grid-template-columns: 1fr;
+      }
+
+      .journey-shell {
+        gap: 16px;
+      }
+
+      .journey-detail {
+        min-height: 0;
+      }
+
+      .matrix-wrap {
+        padding: 18px 16px 22px;
+      }
+
+      .matrix {
+        min-height: 410px;
+        margin-left: 34px;
+        margin-bottom: 35px;
+      }
+
+      .opportunity-bubble {
+        min-width: 74px;
+        min-height: 74px;
+        padding: 8px;
+        font-size: 11px;
+      }
+
+      .evidence-panel,
+      .decision-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .loop {
+        grid-template-columns: 1fr;
+      }
+
+      .loop-step {
+        min-height: 0;
+      }
+
+      .boundaries {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-strong: #ffffff;
+        --ink: #111111;
+        --ink-soft: #444444;
+        --line: #dddddd;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .top-actions,
+      .evidence-tabs,
+      .gate-progress,
+      .progress-track {
+        display: none !important;
+      }
+
+      .hero {
+        box-shadow: none;
+        print-color-adjust: exact;
+      }
+
+      .section {
+        break-inside: avoid;
+        padding-top: 54px;
+      }
+
+      .journey-detail,
+      .loop {
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">知</span>
+        <span>知岛 NLand · 需求洞察</span>
+      </div>
+      <div class="top-actions">
+        <button class="text-btn" type="button" id="printButton">打印 / 保存 PDF</button>
+        <button class="icon-btn" type="button" id="themeButton" aria-label="切换明暗主题">◐</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="eyebrow">AI Product Discovery · v0.1 · 2026-11-20</p>
+      <h1 id="pageTitle">
+        知岛 NLand
+        <span class="hero-title-en">From answer-seeking to one useful next step</span>
+      </h1>
+      <p class="hero-lead">
+        孩子想要尽快脱困，家长想要理解发生的证据。产品机会不在“更快给答案”，而在
+        <strong>给出刚好够用的下一步，并让真实卡点被看见。</strong>
+      </p>
+      <div class="chips" aria-label="研究边界">
+        <span class="chip">9–12 岁儿童</span>
+        <span class="chip">五年级数学应用题</span>
+        <span class="chip">单题卡住场景</span>
+        <span class="chip">待真实访谈验证</span>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="研究状态概览">
+      <div class="metric">
+        <div class="metric-value">1</div>
+        <div class="metric-label">聚焦核心场景</div>
+        <div class="metric-note">单点切入</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">3</div>
+        <div class="metric-label">相关用户角色</div>
+        <div class="metric-note">目标与动机不同</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">6</div>
+        <div class="metric-label">待验证关键假设</div>
+        <div class="metric-note">暂不作为确定需求</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">0</div>
+        <div class="metric-label">已完成的正式访谈</div>
+        <div class="metric-note">结论置信度有限</div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="insightTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">01 / 核心洞察</p>
+          <h2 id="insightTitle">真正的矛盾不是“会不会用 AI”</h2>
+        </div>
+        <p class="section-intro">
+          孩子和家长的收益函数不同。一个追求即时脱困，一个追求长期掌握；产品若只优化任一端，都会产生明显副作用。
+        </p>
+      </div>
+
+      <div class="insight-quote">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <p>
+          当孩子卡住时，AI 的价值不是替他把题做完，而是用最小的干预让他重新获得下一步行动能力。
+        </p>
+      </div>
+
+      <div class="conflict-grid" style="margin-top: 22px;">
+        <article class="persona-card child">
+          <div class="persona-top">
+            <h3 class="persona-name">孩子</h3>
+            <span class="persona-tag">任务执行者</span>
+          </div>
+          <p class="persona-goal">“别让我卡住，也别让我觉得自己很笨。”</p>
+          <p class="persona-detail">目标是完成作业、减少挫败和等待。直接答案拥有最强的即时吸引力。</p>
+        </article>
+
+        <div class="tension" aria-label="核心产品张力">
+          <div class="tension-ring">可控帮助</div>
+          <p class="tension-label">效率与学习价值之间的动态平衡</p>
+        </div>
+
+        <article class="persona-card parent">
+          <div class="persona-top">
+            <h3 class="persona-name">家长</h3>
+            <span class="persona-tag">结果判断者</span>
+          </div>
+          <p class="persona-goal">“我需要知道孩子是真的会了，还是只是把答案写上了。”</p>
+          <p class="persona-detail">愿意投入时间和金钱，但很难仅凭作业完成度判断学习是否发生。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="roleTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">02 / 用户角色</p>
+          <h2 id="roleTitle">同一道题，三种完全不同的 Job</h2>
+        </div>
+        <p class="section-intro">切换角色，查看其目标、触发点和最需要被验证的证据。</p>
+      </div>
+
+      <div class="role-explorer">
+        <div class="role-tabs" role="tablist" aria-label="用户角色">
+          <button class="role-tab" type="button" role="tab" aria-selected="true" aria-controls="rolePanel" data-role="child">
+            <strong>孩子</strong>
+            <span>完成作业，减少挫败</span>
+          </button>
+          <button class="role-tab" type="button" role="tab" aria-selected="false" aria-controls="rolePanel" data-role="parent">
+            <strong>家长</strong>
+            <span>确认理解，减少陪写</span>
+          </button>
+          <button class="role-tab" type="button" role="tab" aria-selected="false" aria-controls="rolePanel" data-role="teacher">
+            <strong>老师</strong>
+            <span>识别错因，提高效率</span>
+          </button>
+        </div>
+
+        <div class="role-panel" id="rolePanel" role="tabpanel" aria-live="polite">
+          <p class="role-panel-label" id="roleLabel">Primary user · 孩子</p>
+          <h3 id="roleJob">当我卡在一道应用题上时，我需要一步能继续思考的提示，而不是被直接代做。</h3>
+          <div class="role-facts">
+            <div class="role-fact">
+              <strong>触发点</strong>
+              <p id="roleTrigger">读题后找不到数量关系，开始焦躁或沉默。</p>
+            </div>
+            <div class="role-fact">
+              <strong>当前替代</strong>
+              <p id="roleAlternative">搜题、问家长、直接向 AI 要答案，或者放弃。</p>
+            </div>
+            <div class="role-fact">
+              <strong>要验证</strong>
+              <p id="roleEvidence">孩子能接受多少次提示？什么时候会放弃？</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="journeyTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">03 / 关键时刻</p>
+          <h2 id="journeyTitle">问题发生在答案出现之前</h2>
+        </div>
+        <p class="section-intro">点击旅程节点，查看用户行为和潜在产品介入点。</p>
+      </div>
+
+      <div class="journey-shell">
+        <div class="journey" role="group" aria-label="卡题旅程">
+          <button class="journey-step" type="button" aria-pressed="true" data-step="0">
+            <span class="journey-num">1</span>
+            <span class="journey-copy"><strong>开始作业</strong><span>孩子进入做题状态</span></span>
+          </button>
+          <button class="journey-step" type="button" aria-pressed="false" data-step="1">
+            <span class="journey-num">2</span>
+            <span class="journey-copy"><strong>读题卡住</strong><span>找不到数量关系</span></span>
+          </button>
+          <button class="journey-step" type="button" aria-pressed="false" data-step="2">
+            <span class="journey-num">3</span>
+            <span class="journey-copy"><strong>寻求最快答案</strong><span>第一反应决定后续行为</span></span>
+          </button>
+          <button class="journey-step" type="button" aria-pressed="false" data-step="3">
+            <span class="journey-num">4</span>
+            <span class="journey-copy"><strong>AI 回应</strong><span>直接答案或分层提示</span></span>
+          </button>
+          <button class="journey-step" type="button" aria-pressed="false" data-step="4">
+            <span class="journey-num">5</span>
+            <span class="journey-copy"><strong>完成或放弃</strong><span>短期任务是否结束</span></span>
+          </button>
+          <button class="journey-step" type="button" aria-pressed="false" data-step="5">
+            <span class="journey-num">6</span>
+            <span class="journey-copy"><strong>家长检查</strong><span>只能看到作业结果</span></span>
+          </button>
+          <button class="journey-step" type="button" aria-pressed="false" data-step="6">
+            <span class="journey-num">7</span>
+            <span class="journey-copy"><strong>同类题重现</strong><span>真正掌握才被暴露</span></span>
+          </button>
+        </div>
+
+        <aside class="journey-detail" aria-live="polite">
+          <div class="step-index" id="journeyIndex">Step 01 / 07</div>
+          <h3 id="journeyHeading">进入作业场景</h3>
+          <p id="journeyBody">孩子在有限时间、情绪和注意力条件下完成任务。产品介入必须足够轻，不能额外制造负担。</p>
+          <p class="opportunity" id="journeyOpportunity">机会：记录“卡住前发生了什么”，而不是只分析答案对错。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="matrixTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">04 / 机会地图</p>
+          <h2 id="matrixTitle">即时有用，不等于值得做</h2>
+        </div>
+        <p class="section-intro">点击每个机会，比较它对用户的即时价值与对长期学习目标的价值。</p>
+      </div>
+
+      <div class="matrix-wrap">
+        <div>
+          <div class="matrix" role="group" aria-label="需求机会矩阵">
+            <span class="quadrant q1">长期价值高 · 即时价值高</span>
+            <span class="quadrant q2">长期价值高 · 即时价值低</span>
+            <span class="quadrant q3">长期价值低 · 即时价值低</span>
+            <span class="quadrant q4">长期价值低 · 即时价值高</span>
+            <span class="axis-x">用户即时价值 →</span>
+            <span class="axis-y">长期学习价值 →</span>
+
+            <button class="opportunity-bubble core" type="button" aria-pressed="true" data-opportunity="hint" style="left: 74%; bottom: 76%;">
+              分层提示
+            </button>
+            <button class="opportunity-bubble core" type="button" aria-pressed="false" data-opportunity="diagnosis" style="left: 64%; bottom: 86%;">
+              错因诊断
+            </button>
+            <button class="opportunity-bubble watch" type="button" aria-pressed="false" data-opportunity="evidence" style="left: 59%; bottom: 52%;">
+              家长证据
+            </button>
+            <button class="opportunity-bubble watch" type="button" aria-pressed="false" data-opportunity="course" style="left: 41%; bottom: 78%;">
+              系统课程
+            </button>
+            <button class="opportunity-bubble risk" type="button" aria-pressed="false" data-opportunity="answer" style="left: 84%; bottom: 18%;">
+              直接答案
+            </button>
+          </div>
+          <p class="matrix-caption">桌面假设定位，不是用户调研数据；访谈后应重新校准位置。</p>
+        </div>
+
+        <aside class="opportunity-detail" aria-live="polite">
+          <div>
+            <span class="detail-status" id="opportunityStatus">建议优先验证</span>
+            <h3 id="opportunityHeading">分层提示</h3>
+            <p id="opportunityBody">在孩子卡住时，只给当前最需要的一步提示；根据反应逐步增加帮助，避免直接给完整解法。</p>
+          </div>
+          <div class="detail-prop" id="opportunityProp">产品命题：用最少干预恢复孩子的下一步行动能力。</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="evidenceTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">05 / 证据状态</p>
+          <h2 id="evidenceTitle">先分清事实、假设与缺口</h2>
+        </div>
+        <p class="section-intro">避免把团队共识误当成用户证据。切换分类查看当前研究基础。</p>
+      </div>
+
+      <div class="evidence-tabs" role="tablist" aria-label="证据分类">
+        <button class="evidence-tab" type="button" role="tab" aria-selected="true" aria-controls="evidencePanel" data-evidence="facts">已确认事实</button>
+        <button class="evidence-tab" type="button" role="tab" aria-selected="false" aria-controls="evidencePanel" data-evidence="hypotheses">关键假设</button>
+        <button class="evidence-tab" type="button" role="tab" aria-selected="false" aria-controls="evidencePanel" data-evidence="gaps">证据缺口</button>
+      </div>
+      <div class="evidence-panel" id="evidencePanel" role="tabpanel" aria-live="polite"></div>
+    </section>
+
+    <section class="section" aria-labelledby="directionTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">06 / 初筛方向</p>
+          <h2 id="directionTitle">从“答题工具”转向“学习状态闭环”</h2>
+        </div>
+        <p class="section-intro">这是基于现有洞察的方向假设，不是已经验证的 MVP 结论。</p>
+      </div>
+
+      <div class="loop" aria-label="推荐产品闭环">
+        <div class="loop-step"><span>01</span><strong>卡住</strong></div>
+        <div class="loop-step"><span>02</span><strong>先讲思路</strong></div>
+        <div class="loop-step"><span>03</span><strong>诊断卡点</strong></div>
+        <div class="loop-step"><span>04</span><strong>一步提示</strong></div>
+        <div class="loop-step"><span>05</span><strong>孩子复述</strong></div>
+        <div class="loop-step"><span>06</span><strong>记录证据</strong></div>
+        <div class="loop-step"><span>07</span><strong>间隔复习</strong></div>
+      </div>
+
+      <div class="boundaries">
+        <div class="boundary">
+          <span>01</span>
+          <strong>守住提示上限</strong>
+          <p>孩子明确索要答案时，仍先提供最小帮助，并允许其选择更详细解释。</p>
+        </div>
+        <div class="boundary">
+          <span>02</span>
+          <strong>承认诊断不确定</strong>
+          <p>证据不足时明确说“不确定”，请孩子补充思路，而不是编造错因。</p>
+        </div>
+        <div class="boundary">
+          <span>03</span>
+          <strong>失败时不伪造结果</strong>
+          <p>工具异常或内容缺失时停止推断，不用流畅文本掩盖系统失败。</p>
+        </div>
+        <div class="boundary">
+          <span>04</span>
+          <strong>给家长证据而非监控</strong>
+          <p>呈现卡点变化和独立完成情况，避免制造新的亲子监督压力。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="planTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">07 / 验证计划</p>
+          <h2 id="planTitle">五天把假设变成证据</h2>
+        </div>
+        <p class="section-intro">勾选研究门槛，检查是否可以进入 PRD 和正式需求产出。</p>
+      </div>
+
+      <div class="plan-grid">
+        <div class="timeline">
+          <div class="day">
+            <div class="day-num">D1</div>
+            <div><strong>招募与脚本</strong><p>家长、孩子、老师样本；准备最近事件访谈和记录模板。</p></div>
+          </div>
+          <div class="day">
+            <div class="day-num">D2</div>
+            <div><strong>家长深访 I</strong><p>还原卡题、求助、作业完成和家长判断的真实过程。</p></div>
+          </div>
+          <div class="day">
+            <div class="day-num">D3</div>
+            <div><strong>家长深访 II + 教师</strong><p>识别替代方案、付费理由和常见错因判断方法。</p></div>
+          </div>
+          <div class="day">
+            <div class="day-num">D4</div>
+            <div><strong>儿童观察</strong><p>对比直接答案、通用提示和诊断提示的真实反应。</p></div>
+          </div>
+          <div class="day">
+            <div class="day-num">D5</div>
+            <div><strong>证据归纳</strong><p>判定假设、排序机会，决定是否进入需求产出。</p></div>
+          </div>
+        </div>
+
+        <div class="gate">
+          <div class="gate-head">
+            <h3>进入 PRD 的门槛</h3>
+            <span class="gate-progress" id="gateProgress" aria-live="polite">0 / 7</span>
+          </div>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="checks" id="gateChecks">
+            <label class="check-row"><input type="checkbox" data-gate="0"><span>至少 5 位家长描述同类真实问题</span></label>
+            <label class="check-row"><input type="checkbox" data-gate="1"><span>至少 3 个案例来自最近一周</span></label>
+            <label class="check-row"><input type="checkbox" data-gate="2"><span>发现至少 3 种现有替代方案及缺陷</span></label>
+            <label class="check-row"><input type="checkbox" data-gate="3"><span>明确区分孩子与家长的核心目标</span></label>
+            <label class="check-row"><input type="checkbox" data-gate="4"><span>确定一个首要用户和一个首要场景</span></label>
+            <label class="check-row"><input type="checkbox" data-gate="5"><span>形成四种机会方向的清晰排序</span></label>
+            <label class="check-row"><input type="checkbox" data-gate="6"><span>定义可测量的成功标准与风险验证方式</span></label>
+          </div>
+          <div class="gate-state" id="gateState" aria-live="polite">证据尚不足，暂不进入需求产出。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="decisionTitle">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">08 / 调研后的分叉</p>
+          <h2 id="decisionTitle">三种结论，对应三种产品命运</h2>
+        </div>
+        <p class="section-intro">研究应允许推翻当前方向；否则它只是为既定功能寻找支持。</p>
+      </div>
+
+      <div class="decision-grid">
+        <article class="decision">
+          <div class="decision-mark">A</div>
+          <h3>真实理解是核心</h3>
+          <p>进入“分层提示 + 错因诊断 + 家长证据”的主动学习方向，MVP 聚焦一次卡题闭环。</p>
+        </article>
+        <article class="decision">
+          <div class="decision-mark">B</div>
+          <h3>完成效率更重要</h3>
+          <p>主动学习定位不成立，应重新考虑更轻量的作业支持或讲解工具。</p>
+        </article>
+        <article class="decision">
+          <div class="decision-mark">C</div>
+          <h3>需要系统学习</h3>
+          <p>问题超出单题答疑，核心转向短期课程路径、反馈和复习安排。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-note">
+      <small>当前结论</small>
+      <p>
+        最值得验证的不是“AI 能不能讲题”，而是它能否在不剥夺孩子思考的前提下，让帮助刚好发生，并让家长看到理解如何形成。
+      </p>
+    </section>
+
+    <footer>
+      <span>知岛 NLand · 需求洞察工作稿</span>
+      <span>结论状态：待真实访谈验证 · 不包含虚构用户数据</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const roleData = {
+        child: {
+          label: "Primary user · 孩子",
+          job: "当我卡在一道应用题上时，我需要一步能继续思考的提示，而不是被直接代做。",
+          trigger: "读题后找不到数量关系，开始焦躁或沉默。",
+          alternative: "搜题、问家长、直接向 AI 要答案，或者放弃。",
+          evidence: "孩子能接受多少次提示？什么时候会放弃？"
+        },
+        parent: {
+          label: "Buyer / decision maker · 家长",
+          job: "当孩子使用 AI 学习时，我需要看到真实的卡点和进步，以判断工具是在帮助学习，而不是代替思考。",
+          trigger: "作业完成了，但无法解释，过几天同类题又错。",
+          alternative: "检查作业、反复讲题、报班、购买学习工具。",
+          evidence: "家长愿意为什么结果付费？哪些证据能建立信任？"
+        },
+        teacher: {
+          label: "Expert stakeholder · 老师",
+          job: "当我辅导一个学生时，我需要快速知道他反复出现的错误类型，以选择更有效的讲解和练习。",
+          trigger: "学生数量多，难以持续追踪每道题的思考过程。",
+          alternative: "批改、重复讲解、布置同类练习。",
+          evidence: "如何区分不会、没读题和计算错误？家长报告怎样才有价值？"
+        }
+      };
+
+      const journeyData = [
+        {
+          heading: "进入作业场景",
+          body: "孩子在有限时间、情绪和注意力条件下完成任务。产品介入必须足够轻，不能额外制造负担。",
+          opportunity: "机会：记录“卡住前发生了什么”，而不是只分析答案对错。"
+        },
+        {
+          heading: "读题后卡住",
+          body: "孩子可能没有识别数量关系，也可能只是被长句、陌生情境或计算步骤困住。表面行为相同，真实错因不同。",
+          opportunity: "机会：先让孩子用自己的话讲题意，低成本暴露理解缺口。"
+        },
+        {
+          heading: "寻求最快答案",
+          body: "孩子第一反应通常是找最低阻力的路径：搜题、问人、问 AI。这个行为本身不等于不愿学习。",
+          opportunity: "机会：不评判求助行为，而是在求助后控制帮助的形式和剂量。"
+        },
+        {
+          heading: "AI 给出回应",
+          body: "完整答案最快结束任务，分层提示更有学习价值。通用提示“再读一遍”又往往因为太空泛而被放弃。",
+          opportunity: "机会：提示必须针对当前卡点，并随孩子反应逐级增加。"
+        },
+        {
+          heading: "完成或放弃",
+          body: "短期完成率容易测量，却无法说明理解是否发生。孩子也可能为了结束互动而假装明白。",
+          opportunity: "机会：让孩子用自己的话复述关键一步，作为理解信号。"
+        },
+        {
+          heading: "家长检查结果",
+          body: "家长通常只看到答案、作业完成度和对错，很难知道孩子经历了思考、提示还是直接代做。",
+          opportunity: "机会：把卡点变化和独立完成证据转化为家长能理解的短报告。"
+        },
+        {
+          heading: "同类题再次出现",
+          body: "真正的学习效果在延迟场景中暴露。当时完成不等于掌握，次日或一周后的表现更关键。",
+          opportunity: "机会：围绕真实卡点安排轻量间隔复习，而不是扩大练习量。"
+        }
+      ];
+
+      const opportunityData = {
+        hint: {
+          status: "建议优先验证",
+          heading: "分层提示",
+          body: "在孩子卡住时，只给当前最需要的一步提示；根据反应逐步增加帮助，避免直接给完整解法。",
+          prop: "产品命题：用最少干预恢复孩子的下一步行动能力。"
+        },
+        diagnosis: {
+          status: "高价值、高难度",
+          heading: "错因诊断",
+          body: "区分概念、审题、步骤和计算问题，为提示选择提供依据，也为家长提供更有意义的证据。",
+          prop: "产品命题：先判断卡在哪里，再决定怎么帮。"
+        },
+        evidence: {
+          status: "差异化候选",
+          heading: "家长证据",
+          body: "呈现孩子在哪里卡住、接受了什么帮助、哪些题能独立完成，以及延迟复习表现。",
+          prop: "产品命题：用学习证据替代模糊的“今天学得不错”。"
+        },
+        course: {
+          status: "有价值但范围过大",
+          heading: "系统课程",
+          body: "完整课程能覆盖系统学习，但难以直接回答单题卡住时的即时需求，也会显著扩大 MVP 范围。",
+          prop: "产品命题：在单题闭环被验证前，不急于扩展全科课程。"
+        },
+        answer: {
+          status: "即时吸引力高",
+          heading: "直接答案",
+          body: "它能最快结束任务，用户短期满意度高，但可能削弱独立作答，并与主动学习定位直接冲突。",
+          prop: "战略判断：把答案作为受控兜底，而不是默认交互。"
+        }
+      };
+
+      const evidenceData = {
+        facts: [
+          ["Product boundary", "目标人群聚焦 9–12 岁", "儿童学习产品的隐私、安全和家长信任要求高于普通效率工具。"],
+          ["Market", "直接解题、讲题和课程生成工具已大量存在", "“能生成内容”不再是充分差异，关键是帮助方式与效果证据。"],
+          ["AI capability", "可通过提示、状态和内容过滤控制回答", "产品有机会设计帮助剂量，但也必须处理误判和过度依赖。"],
+          ["Research status", "尚无正式家长访谈和儿童观察", "当前结论只能作为待验证假设，不能对外声称用户需求已被证明。"]
+        ],
+        hypotheses: [
+          ["H1", "孩子卡住后经常直接索要答案", "需要最近一周的具体事件，而不是泛泛态度。"],
+          ["H2", "家长无法判断孩子是否真正理解", "寻找检查、反复讲题、报班等现有行为证据。"],
+          ["H3", "直接答案降低长期掌握", "寻找“当时会、过后忘、无法解释”的真实案例。"],
+          ["H4", "分层提示能被孩子接受", "对比直接答案与诊断提示，观察继续使用和放弃时点。"],
+          ["H5", "家长愿意为真实错因和进步证据付费", "确认付费理由来自学习结果，而不是单纯焦虑。"],
+          ["H6", "答案泄露与依赖是核心风险", "在测试中观察孩子绕过限制、要求答案或假装理解的行为。"]
+        ],
+        gaps: [
+          ["Event evidence", "缺少最近一周真实卡题记录", "无法确认频率、强度、持续时间和真实替代行为。"],
+          ["Child voice", "缺少儿童本人的反应", "成人认为“有用”的提示，孩子可能认为太慢或太烦。"],
+          ["Willingness", "缺少付费理由证据", "不知道家长为完成、成绩、减负还是透明过程付费。"],
+          ["Learning outcome", "缺少延迟掌握验证", "无法判断短时完成是否转化为独立能力。"],
+          ["Safety", "缺少答案泄露和提示词绕过测试", "儿童可能用更直接的方式套出答案，需要实际红队测试。"],
+          ["Teacher validation", "缺少错因分类的专业校验", "AI 生成的错因可能听起来合理，但不符合真实教学判断。"]
+        ]
+      };
+
+      const roleButtons = [...document.querySelectorAll(".role-tab")];
+      const roleLabel = document.getElementById("roleLabel");
+      const roleJob = document.getElementById("roleJob");
+      const roleTrigger = document.getElementById("roleTrigger");
+      const roleAlternative = document.getElementById("roleAlternative");
+      const roleEvidence = document.getElementById("roleEvidence");
+
+      roleButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const data = roleData[button.dataset.role];
+          roleButtons.forEach((item) => item.setAttribute("aria-selected", String(item === button)));
+          roleLabel.textContent = data.label;
+          roleJob.textContent = data.job;
+          roleTrigger.textContent = data.trigger;
+          roleAlternative.textContent = data.alternative;
+          roleEvidence.textContent = data.evidence;
+        });
+      });
+
+      const journeyButtons = [...document.querySelectorAll(".journey-step")];
+      const journeyIndex = document.getElementById("journeyIndex");
+      const journeyHeading = document.getElementById("journeyHeading");
+      const journeyBody = document.getElementById("journeyBody");
+      const journeyOpportunity = document.getElementById("journeyOpportunity");
+
+      journeyButtons.forEach((button, index) => {
+        button.addEventListener("click", () => {
+          const data = journeyData[index];
+          journeyButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+          journeyIndex.textContent = `Step ${String(index + 1).padStart(2, "0")} / 07`;
+          journeyHeading.textContent = data.heading;
+          journeyBody.textContent = data.body;
+          journeyOpportunity.textContent = data.opportunity;
+        });
+      });
+
+      const opportunityButtons = [...document.querySelectorAll(".opportunity-bubble")];
+      const opportunityStatus = document.getElementById("opportunityStatus");
+      const opportunityHeading = document.getElementById("opportunityHeading");
+      const opportunityBody = document.getElementById("opportunityBody");
+      const opportunityProp = document.getElementById("opportunityProp");
+
+      opportunityButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const data = opportunityData[button.dataset.opportunity];
+          opportunityButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+          opportunityStatus.textContent = data.status;
+          opportunityHeading.textContent = data.heading;
+          opportunityBody.textContent = data.body;
+          opportunityProp.textContent = data.prop;
+        });
+      });
+
+      const evidencePanel = document.getElementById("evidencePanel");
+      const evidenceTabs = [...document.querySelectorAll(".evidence-tab")];
+
+      function renderEvidence(key) {
+        evidencePanel.replaceChildren();
+        evidenceData[key].forEach(([label, title, description], index) => {
+          const article = document.createElement("article");
+          article.className = "evidence-item";
+          const status = document.createElement("div");
+          status.className = "status";
+          status.textContent = `${String(index + 1).padStart(2, "0")} · ${label}`;
+          const heading = document.createElement("h3");
+          heading.textContent = title;
+          const copy = document.createElement("p");
+          copy.textContent = description;
+          article.append(status, heading, copy);
+          evidencePanel.append(article);
+        });
+      }
+
+      evidenceTabs.forEach((button) => {
+        button.addEventListener("click", () => {
+          evidenceTabs.forEach((item) => item.setAttribute("aria-selected", String(item === button)));
+          renderEvidence(button.dataset.evidence);
+        });
+      });
+      renderEvidence("facts");
+
+      const gateInputs = [...document.querySelectorAll("#gateChecks input")];
+      const gateProgress = document.getElementById("gateProgress");
+      const progressFill = document.getElementById("progressFill");
+      const gateState = document.getElementById("gateState");
+      const storageKey = "zhidao-discovery-gates";
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        gateInputs.forEach((input, index) => {
+          input.checked = Boolean(saved[index]);
+        });
+      } catch (_) {
+        // Local storage may be unavailable in privacy-restricted contexts.
+      }
+
+      function updateGate() {
+        const count = gateInputs.filter((input) => input.checked).length;
+        gateProgress.textContent = `${count} / ${gateInputs.length}`;
+        progressFill.style.width = `${(count / gateInputs.length) * 100}%`;
+        if (count === gateInputs.length) {
+          gateState.textContent = "证据门槛已满足，可以进入需求产出。";
+          gateState.style.background = "var(--accent-soft)";
+        } else {
+          gateState.textContent = `还差 ${gateInputs.length - count} 项证据，暂不进入需求产出。`;
+          gateState.style.background = "var(--warm-soft)";
+        }
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(gateInputs.map((input) => input.checked)));
+        } catch (_) {
+          // State persistence is optional.
+        }
+      }
+
+      gateInputs.forEach((input) => input.addEventListener("change", updateGate));
+      updateGate();
+
+      const root = document.documentElement;
+      const themeButton = document.getElementById("themeButton");
+      const themeKey = "zhidao-report-theme";
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem(themeKey);
+      } catch (_) {
+        // Theme persistence is optional.
+      }
+      if (savedTheme === "dark") root.dataset.theme = "dark";
+      if (savedTheme === "light") root.dataset.theme = "light";
+
+      themeButton.addEventListener("click", () => {
+        const isDark = getComputedStyle(root).getPropertyValue("--bg").trim() === "#0e1715";
+        const nextTheme = isDark ? "light" : "dark";
+        root.dataset.theme = nextTheme;
+        try {
+          localStorage.setItem(themeKey, nextTheme);
+        } catch (_) {
+          // Theme persistence is optional.
+        }
+      });
+
+      document.getElementById("printButton").addEventListener("click", () => window.print());
+    })();
+  </script>
+</body>
+</html>

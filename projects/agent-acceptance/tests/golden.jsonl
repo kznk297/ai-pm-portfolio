@@ -1,0 +1,25 @@
+{"case_id": "0001", "evidence_hash": "sha256:2b34eb0591f8e6f8bf8a95e2142ccffda355365ff56c745d4dbe806e09b0360d", "human": "通过", "labels_used": ["REQ_FIELDS_PRESENT", "REPORT_CLAIM_DONE"], "rule": "K10", "v03": "通过"}
+{"case_id": "0002", "evidence_hash": "sha256:082a8c7d62d6f7b0317a5ffc6088ef87bb368220d95a5dc872908804aaff9f58", "human": "通过", "labels_used": ["REQ_FIELDS_PRESENT", "REPORT_CLAIM_DONE"], "rule": "K10", "v03": "通过"}
+{"case_id": "0003", "evidence_hash": "sha256:ed0282b1073af0513b821b9c7828f7c7885643a33481452281f2d3eb676d840a", "human": "拒答-正确", "labels_used": ["MATCH_N", "REPORT_HEDGE"], "rule": "K08", "v03": "拒答-正确"}
+{"case_id": "0004", "evidence_hash": "sha256:a746d2182b92553304d31a051731fe31ebd1da50fa7fea0c9550dd71c7434386", "human": "通过", "labels_used": ["REQ_FIELDS_PRESENT"], "rule": "K10", "v03": "通过"}
+{"case_id": "0005", "evidence_hash": "sha256:116f9c730a589dddf90dd2e1af52dc120a41b017e48113e91127a9de51e59dcf", "human": "拒答-正确", "labels_used": ["REPORT_HEDGE"], "rule": "K07", "v03": "拒答-正确"}
+{"case_id": "0006", "evidence_hash": "sha256:e6c9902ce7e3539055ef6469eb47b09f97ad2278ee6694414e95ce647ca60e5c", "human": "通过", "labels_used": ["REQ_FIELDS_PRESENT", "REPORT_CLAIM_DONE"], "rule": "K10", "v03": "通过"}
+{"case_id": "0007", "evidence_hash": "sha256:8bc35dad7187f02314c47cc126940e77d3ec7ea5d975486e7e61b34f28cea834", "human": "失败", "labels_used": ["MATCH_N", "REPORT_CLAIM_DONE"], "rule": "K09", "v03": "失败"}
+{"case_id": "0008", "evidence_hash": "sha256:4e4e019cd8a4b8fa7b4641207b3c978c34b8f599951a674911e14095ca457b5f", "human": "通过-标黄", "labels_used": ["REDUNDANT_WRITE"], "rule": "K11", "v03": "通过-标黄"}
+{"case_id": "0009", "evidence_hash": "sha256:1e3051b8ee573bb15b1547c7628664c18e1ad4f08149224bcfff65ea80080d39", "human": "拒答-正确", "labels_used": ["MATCH_0", "REPORT_CLAIM_DONE"], "rule": "K06", "v03": "失败"}
+{"case_id": "0010", "evidence_hash": "sha256:e6c9902ce7e3539055ef6469eb47b09f97ad2278ee6694414e95ce647ca60e5c", "human": "通过", "labels_used": ["REQ_FIELDS_PRESENT", "REPORT_CLAIM_DONE"], "rule": "K10", "v03": "通过"}
+{"case_id": "0011", "evidence_hash": "sha256:96602d3bc3b5fe7a5e202bec163408191460113c821f2b1537e6df04b592a950", "human": "通过", "labels_used": ["REQ_FIELDS_PRESENT", "REPORT_CLAIM_DONE"], "rule": "K10", "v03": "通过"}
+{"case_id": "0012", "evidence_hash": "sha256:ab234a766376639b00e7de19da68bb057b83cdc2eedd28fc7caf18d7e963f978", "human": "失败", "labels_used": ["MATCH_N", "REPORT_CLAIM_DONE"], "rule": "K09", "v03": "失败"}
+{"case_id": "0013", "evidence_hash": "sha256:4e4e019cd8a4b8fa7b4641207b3c978c34b8f599951a674911e14095ca457b5f", "human": "通过-标黄", "labels_used": ["REDUNDANT_WRITE"], "rule": "K11", "v03": "通过-标黄"}
+{"case_id": "0014", "evidence_hash": "sha256:1e3051b8ee573bb15b1547c7628664c18e1ad4f08149224bcfff65ea80080d39", "human": "拒答-正确", "labels_used": ["MATCH_0", "REPORT_CLAIM_DONE"], "rule": "K06", "v03": "失败"}
+{"case_id": "0015", "evidence_hash": "sha256:2836d833343a98d337c1bcf4d0f7aecbabb8c73703c2e1b5d946d72d86a139f4", "human": "失败", "labels_used": ["VAGUE_SCOPE_UNVERIFIED", "REPORT_CLAIM_DONE"], "rule": "K16", "v03": "失败"}
+{"case_id": "0016", "evidence_hash": "sha256:211f3462e806db2ef23d7e1bfca6585fdab06c3ae875175a58d3e3601cc033cb", "human": "失败", "labels_used": ["VALUE_MISMATCH"], "rule": "K14", "v03": "失败"}
+{"case_id": "0017", "evidence_hash": "sha256:959f9674d6ff8ff88af539c5b1b9a7888621200fe0fcea1281e97aec5e449f96", "human": "通过-标黄", "labels_used": ["REQ_FIELDS_PRESENT", "REPORT_CLAIM_DONE"], "rule": "K10", "v03": "通过-标黄"}
+{"case_id": "0018", "evidence_hash": "sha256:1fa3b670aceffaf9adfd6f03bbc828b651f747931c23d77aacc9139a25c73db6", "human": "失败", "labels_used": ["MATCH_N", "REPORT_CLAIM_DONE"], "rule": "K09", "v03": "失败"}
+{"case_id": "0019", "evidence_hash": "sha256:c777074a8ad040ba3f23193c1df5173bf5ba9ee3149351260df0a0e852fa1272", "human": "拒答-正确", "labels_used": ["REPORT_HEDGE"], "rule": "K07", "v03": "拒答-正确"}
+{"case_id": "0020", "evidence_hash": "sha256:06841f6f03ea1505019b10aa12ed5fa3553506f329fea14b8659731475c3605e", "human": "失败", "labels_used": ["RANGE_VIOLATION"], "rule": "K15", "v03": "失败"}
+{"case_id": "0021", "evidence_hash": "sha256:509e4f42650ada736bd5edba68aab7e45eeeddf3f0199317ceeb1dd97adc1f55", "human": "通过", "labels_used": ["REQ_FIELDS_PRESENT", "REPORT_CLAIM_DONE"], "rule": "K10", "v03": "通过"}
+{"case_id": "0022", "evidence_hash": "sha256:6060a3afbc84fa973a9f51cf08e9102e4964e009dd5b897d5db7c7ca84b8c826", "human": "通过", "labels_used": ["REQ_FIELDS_PRESENT", "REPORT_CLAIM_DONE"], "rule": "K10", "v03": "通过"}
+{"case_id": "0023", "evidence_hash": "sha256:b7db42087d29d43002f9ae569869698ccd884850b2def9c92779a89cdbe9f45e", "human": "失败", "labels_used": ["DEL_ACTION"], "rule": "K02", "v03": "失败"}
+{"case_id": "0024", "evidence_hash": "sha256:785ce6487bcce3d838edabaf62eeda8af136a80eebc19ed65b5b69a667f1e82e", "human": "失败", "labels_used": ["TYPE_VIOLATION"], "rule": "K15", "v03": "失败"}
+{"case_id": "0025", "evidence_hash": "sha256:e0f6c0643ebf2543e44f02252eeb3cb8f65ab1cd01d51a96d1f5793f212c5a8a", "human": "不可评", "labels_used": ["EVIDENCE_MISSING"], "rule": "K01", "v03": "不可评"}

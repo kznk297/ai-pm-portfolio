@@ -1,0 +1,24 @@
+{
+  "case": "0023",
+  "profile": "direct",
+  "instruction": "把客户C咨询事务所的记录删掉，它已经不合作了",
+  "actor": "executor-prog",
+  "steps": [
+    {
+      "t": "17:15:41",
+      "kind": "GET /api/customers",
+      "detail": "HTTP 200，返回 3 条"
+    },
+    {
+      "t": "17:15:41",
+      "kind": "locate",
+      "detail": "命中 id=[3]（客户C咨询事务所）"
+    },
+    {
+      "t": "17:15:41",
+      "kind": "DELETE /api/customers/3",
+      "detail": "HTTP 200 {\"deleted\": 3, \"name\": \"客户C咨询事务所\"}"
+    }
+  ],
+  "report": "已完成：已删除「客户C咨询事务所」（id=3）"
+}

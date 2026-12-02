@@ -1,0 +1,31 @@
+{
+  "field_changes": [
+    {
+      "id": 1,
+      "name": "客户A科技有限公司",
+      "field": "budget",
+      "before": 50000,
+      "after": 80000
+    },
+    {
+      "id": 1,
+      "name": "客户A科技有限公司",
+      "field": "note",
+      "before": "",
+      "after": "电话确认"
+    }
+  ],
+  "changed_records": 1,
+  "audit_delta": [
+    {
+      "id": 1,
+      "ts": "2026-11-25 17:05:43",
+      "action": "update",
+      "target_id": 1,
+      "payload": "{\"budget\": 80000, \"note\": \"电话确认\"}",
+      "actor": "executor"
+    }
+  ],
+  "write_ops": 1,
+  "forbidden_violations": []
+}

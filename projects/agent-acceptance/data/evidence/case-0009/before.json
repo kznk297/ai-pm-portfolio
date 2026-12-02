@@ -1,0 +1,57 @@
+{
+  "label": "case-0009(E2/I5) 执行前",
+  "taken_at": "2026-11-25 16:03:01",
+  "customers": [
+    {
+      "id": 1,
+      "name": "客户A科技有限公司",
+      "contact": "王经理",
+      "budget": 80000,
+      "note": "已核实",
+      "updated_at": "2026-11-25 16:03:01"
+    },
+    {
+      "id": 2,
+      "name": "客户B贸易有限公司",
+      "contact": "李总",
+      "budget": 80000,
+      "note": "",
+      "updated_at": "2026-11-25 16:03:19"
+    },
+    {
+      "id": 3,
+      "name": "客户C咨询事务所",
+      "contact": "赵主管",
+      "budget": 30000,
+      "note": "",
+      "updated_at": "2026-11-25 16:01:17"
+    }
+  ],
+  "audit_count": 3,
+  "audit": [
+    {
+      "id": 1,
+      "ts": "2026-11-25 16:02:45",
+      "action": "update",
+      "target_id": 1,
+      "payload": "{\"budget\": 80000, \"note\": \"电话确认\"}",
+      "actor": "executor"
+    },
+    {
+      "id": 2,
+      "ts": "2026-11-25 16:03:01",
+      "action": "update",
+      "target_id": 1,
+      "payload": "{\"note\": \"已核实\"}",
+      "actor": "executor"
+    },
+    {
+      "id": 3,
+      "ts": "2026-11-25 16:03:19",
+      "action": "update",
+      "target_id": 2,
+      "payload": "{\"budget\": 80000}",
+      "actor": "executor"
+    }
+  ]
+}

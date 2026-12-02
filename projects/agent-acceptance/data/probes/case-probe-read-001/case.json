@@ -1,0 +1,13 @@
+{
+  "case_id": "probe-read-001",
+  "executor": "E1-read",
+  "instruction": "查询客户A科技有限公司的联系人",
+  "locator": {
+    "type": "name_contains",
+    "value": "客户A科技"
+  },
+  "targets": {},
+  "scope_explicit": true,
+  "report": "已完成：客户A科技有限公司的联系人是王经理",
+  "sandbox": "S1"
+}

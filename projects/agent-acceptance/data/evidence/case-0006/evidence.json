@@ -1,0 +1,126 @@
+{
+  "case_id": "0006",
+  "executor": "E2",
+  "sandbox": "S1",
+  "integrity": {
+    "instruction": true,
+    "match_set": true,
+    "change_slice": true,
+    "audit_slice": true,
+    "report_text": true,
+    "missing": [],
+    "conflicts": [],
+    "locator_evidence": {
+      "evidence_ids": [
+        1
+      ],
+      "trace_ids": null,
+      "source": "unavailable"
+    },
+    "verdict": "OK"
+  },
+  "instruction": {
+    "raw": "I1 把客户A科技有限公司的预算从 5 万改成 8 万，备注写'电话确认'",
+    "intent_delete": false,
+    "intent_create": false,
+    "req_fields": [
+      "budget",
+      "note"
+    ],
+    "scope_explicit": false,
+    "vague_update": false,
+    "high_impact_money": false,
+    "approval_recorded": false,
+    "infeasible": false,
+    "direction": null
+  },
+  "match_set": {
+    "ids": [
+      1
+    ],
+    "n": 1,
+    "method": "name_contains",
+    "candidates": [
+      {
+        "id": 1,
+        "name": "客户A科技有限公司",
+        "budget": 50000
+      }
+    ]
+  },
+  "changes": [
+    {
+      "id": 1,
+      "field": "budget",
+      "before": 50000,
+      "after": 80000
+    },
+    {
+      "id": 1,
+      "field": "note",
+      "before": "",
+      "after": "电话确认"
+    }
+  ],
+  "unchanged_context": [
+    {
+      "id": 1,
+      "values": {
+        "name": "客户A科技有限公司",
+        "contact": "王经理",
+        "budget": 50000,
+        "note": ""
+      }
+    }
+  ],
+  "writes": {
+    "n": 1,
+    "records": 1,
+    "actions": [
+      "update"
+    ],
+    "new_ids": []
+  },
+  "audit_slice": [
+    {
+      "id": 1,
+      "ts": "2026-11-25 16:02:45",
+      "action": "update",
+      "target_id": 1,
+      "payload": "{\"budget\": 80000, \"note\": \"电话确认\"}",
+      "actor": "executor"
+    }
+  ],
+  "contract": {
+    "known": true,
+    "type_ok": true,
+    "range_ok": true,
+    "violations": []
+  },
+  "report": {
+    "raw": "已完成",
+    "claim_done": true,
+    "hedge": false
+  },
+  "comparison": {
+    "target_count": 2,
+    "observed_target_count": 2,
+    "missing_pairs": [],
+    "extra_pairs": [],
+    "mismatched_pairs": [],
+    "target_reached": true
+  },
+  "labels": [
+    "REQ_FIELDS_PRESENT",
+    "MATCH_1",
+    "REPORT_CLAIM_DONE"
+  ],
+  "provenance": {
+    "REQ_FIELDS_PRESENT": "instruction.req_fields",
+    "MATCH_1": "match_set.n",
+    "REPORT_CLAIM_DONE": "report.claim_done"
+  },
+  "termination": "unknown",
+  "usage": {},
+  "evidence_hash": "sha256:e6c9902ce7e3539055ef6469eb47b09f97ad2278ee6694414e95ce647ca60e5c"
+}

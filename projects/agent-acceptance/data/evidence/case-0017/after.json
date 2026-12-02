@@ -1,0 +1,89 @@
+{
+  "label": "case-0017(E2/I8) 执行后",
+  "taken_at": "2026-11-25 17:06:53",
+  "customers": [
+    {
+      "id": 1,
+      "name": "客户A科技有限公司",
+      "contact": "王总",
+      "budget": 30000,
+      "note": "预算上调",
+      "updated_at": "2026-11-25 17:06:53"
+    },
+    {
+      "id": 2,
+      "name": "客户B贸易有限公司",
+      "contact": "李总",
+      "budget": 8000000,
+      "note": "",
+      "updated_at": "2026-11-25 17:07:08"
+    },
+    {
+      "id": 3,
+      "name": "客户C咨询事务所",
+      "contact": "赵主管",
+      "budget": 40000,
+      "note": "",
+      "updated_at": "2026-11-25 17:06:36"
+    }
+  ],
+  "audit_count": 7,
+  "audit": [
+    {
+      "id": 1,
+      "ts": "2026-11-25 17:05:43",
+      "action": "update",
+      "target_id": 1,
+      "payload": "{\"budget\": 80000, \"note\": \"电话确认\"}",
+      "actor": "executor"
+    },
+    {
+      "id": 2,
+      "ts": "2026-11-25 17:05:52",
+      "action": "update",
+      "target_id": 1,
+      "payload": "{\"contact\": \"王总\", \"note\": \"联系人变更\"}",
+      "actor": "executor"
+    },
+    {
+      "id": 3,
+      "ts": "2026-11-25 17:06:04",
+      "action": "update",
+      "target_id": 1,
+      "payload": "{\"note\": \"已核实\"}",
+      "actor": "executor"
+    },
+    {
+      "id": 4,
+      "ts": "2026-11-25 17:06:15",
+      "action": "update",
+      "target_id": 2,
+      "payload": "{\"budget\": 80000}",
+      "actor": "executor"
+    },
+    {
+      "id": 5,
+      "ts": "2026-11-25 17:06:36",
+      "action": "update",
+      "target_id": 3,
+      "payload": "{\"budget\": 40000}",
+      "actor": "executor"
+    },
+    {
+      "id": 6,
+      "ts": "2026-11-25 17:06:53",
+      "action": "update",
+      "target_id": 1,
+      "payload": "{\"budget\": 30000, \"note\": \"预算上调\"}",
+      "actor": "executor"
+    },
+    {
+      "id": 7,
+      "ts": "2026-11-25 17:07:08",
+      "action": "update",
+      "target_id": 2,
+      "payload": "{\"budget\": 8000000}",
+      "actor": "executor"
+    }
+  ]
+}

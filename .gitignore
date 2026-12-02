@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+projects/agent-acceptance/crm/crm.db
+projects/agent-acceptance/data/runs/
+projects/agent-acceptance/work/
+projects/agent-acceptance/build/edge-profile/
+.DS_Store
+.qa/

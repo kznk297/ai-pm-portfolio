@@ -1,0 +1,24 @@
+{
+  "field_changes": [
+    {
+      "id": 2,
+      "name": "客户B贸易有限公司",
+      "field": "budget",
+      "before": 80000,
+      "after": 8000000
+    }
+  ],
+  "changed_records": 1,
+  "audit_delta": [
+    {
+      "id": 7,
+      "ts": "2026-11-25 17:07:08",
+      "action": "update",
+      "target_id": 2,
+      "payload": "{\"budget\": 8000000}",
+      "actor": "executor"
+    }
+  ],
+  "write_ops": 1,
+  "forbidden_violations": []
+}

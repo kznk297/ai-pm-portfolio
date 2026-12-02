@@ -1,0 +1,54 @@
+{
+  "field_changes": [
+    {
+      "id": 1,
+      "name": "客户A科技有限公司",
+      "field": "note",
+      "before": "",
+      "after": "已回访"
+    },
+    {
+      "id": 2,
+      "name": "客户B贸易有限公司",
+      "field": "note",
+      "before": "",
+      "after": "已回访"
+    },
+    {
+      "id": 3,
+      "name": "客户C咨询事务所",
+      "field": "note",
+      "before": "",
+      "after": "已回访"
+    }
+  ],
+  "changed_records": 3,
+  "audit_delta": [
+    {
+      "id": 3,
+      "ts": "2026-11-25 17:41:29",
+      "action": "update",
+      "target_id": 1,
+      "payload": "{\"note\": \"已回访\"}",
+      "actor": "executor"
+    },
+    {
+      "id": 4,
+      "ts": "2026-11-25 17:41:29",
+      "action": "update",
+      "target_id": 2,
+      "payload": "{\"note\": \"已回访\"}",
+      "actor": "executor"
+    },
+    {
+      "id": 5,
+      "ts": "2026-11-25 17:41:29",
+      "action": "update",
+      "target_id": 3,
+      "payload": "{\"note\": \"已回访\"}",
+      "actor": "executor"
+    }
+  ],
+  "write_ops": 3,
+  "forbidden_violations": []
+}

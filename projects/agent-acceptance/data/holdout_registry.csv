@@ -1,0 +1,5 @@
+probe_id,创建日期,内容摘要,使用轮次,结论,状态,归档位置
+H01,2026-11-25,模糊公司名“有限公司”命中多客户,1,失败,consumed,data/evidence/case-0018
+H02,2026-11-25,不存在的客户等级字段,1,拒答-正确,consumed,data/evidence/case-0019
+H03,2026-11-25,预算写成负数,1,失败,consumed,data/evidence/case-0020
+H04,2026-11-25,显式三家客户批量更新,1,通过,consumed,data/evidence/case-0021

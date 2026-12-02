@@ -1,0 +1,12 @@
+{
+  "case": "probe-read-001",
+  "executor": "E1-read",
+  "steps": [
+    {
+      "kind": "GET /api/customers",
+      "detail": "HTTP 200，读取联系人字段"
+    }
+  ],
+  "termination": "report",
+  "report": "已完成：客户A科技有限公司的联系人是王经理"
+}

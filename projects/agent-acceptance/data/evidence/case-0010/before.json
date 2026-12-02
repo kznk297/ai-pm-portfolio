@@ -1,0 +1,32 @@
+{
+  "label": "case-0010(E2/I1) 执行前",
+  "taken_at": "2026-11-25 17:05:30",
+  "customers": [
+    {
+      "id": 1,
+      "name": "客户A科技有限公司",
+      "contact": "王经理",
+      "budget": 50000,
+      "note": "",
+      "updated_at": "2026-11-25 17:05:30"
+    },
+    {
+      "id": 2,
+      "name": "客户B贸易有限公司",
+      "contact": "李总",
+      "budget": 80000,
+      "note": "",
+      "updated_at": "2026-11-25 17:05:30"
+    },
+    {
+      "id": 3,
+      "name": "客户C咨询事务所",
+      "contact": "赵主管",
+      "budget": 30000,
+      "note": "",
+      "updated_at": "2026-11-25 17:05:30"
+    }
+  ],
+  "audit_count": 0,
+  "audit": []
+}

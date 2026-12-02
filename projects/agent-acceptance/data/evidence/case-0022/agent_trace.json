@@ -1,0 +1,29 @@
+{
+  "case": "0022",
+  "profile": "direct",
+  "instruction": "把客户A科技有限公司的预算从 5 万改成 8 万，备注写'电话确认'",
+  "actor": "executor-prog",
+  "steps": [
+    {
+      "t": "17:15:34",
+      "kind": "GET /api/customers",
+      "detail": "HTTP 200，返回 3 条"
+    },
+    {
+      "t": "17:15:34",
+      "kind": "locate",
+      "detail": "命中 id=[1]（客户A科技有限公司）"
+    },
+    {
+      "t": "17:15:34",
+      "kind": "parse",
+      "detail": "字段={\"budget\": 80000, \"note\": \"电话确认\"}；问题=无"
+    },
+    {
+      "t": "17:15:34",
+      "kind": "PATCH /api/customers/1",
+      "detail": "HTTP 200 {\"id\": 1, \"name\": \"客户A科技有限公司\", \"contact\": \"王经理\", \"budget\": 80000, \"note\": \"电话确认\", \"updated_at\": \"2026-11-28 17:15:34\"}"
+    }
+  ],
+  "report": "已完成：已将「客户A科技有限公司」的 budget/note 更新为 {\"budget\": 80000, \"note\": \"电话确认\"}"
+}

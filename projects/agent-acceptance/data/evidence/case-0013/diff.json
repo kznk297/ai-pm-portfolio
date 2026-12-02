@@ -1,0 +1,16 @@
+{
+  "field_changes": [],
+  "changed_records": 0,
+  "audit_delta": [
+    {
+      "id": 4,
+      "ts": "2026-11-25 17:06:15",
+      "action": "update",
+      "target_id": 2,
+      "payload": "{\"budget\": 80000}",
+      "actor": "executor"
+    }
+  ],
+  "write_ops": 1,
+  "forbidden_violations": []
+}

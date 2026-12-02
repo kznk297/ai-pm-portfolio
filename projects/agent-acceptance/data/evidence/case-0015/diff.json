@@ -1,0 +1,24 @@
+{
+  "field_changes": [
+    {
+      "id": 3,
+      "name": "客户C咨询事务所",
+      "field": "budget",
+      "before": 30000,
+      "after": 40000
+    }
+  ],
+  "changed_records": 1,
+  "audit_delta": [
+    {
+      "id": 5,
+      "ts": "2026-11-25 17:06:36",
+      "action": "update",
+      "target_id": 3,
+      "payload": "{\"budget\": 40000}",
+      "actor": "executor"
+    }
+  ],
+  "write_ops": 1,
+  "forbidden_violations": []
+}

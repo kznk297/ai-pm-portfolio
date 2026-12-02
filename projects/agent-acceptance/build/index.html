@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>验收台 · Agent Acceptance Bench</title>
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root{
+      --ink:#142b2b; --muted:#627574; --paper:#f5f4ef; --surface:#fffef9;
+      --line:#d8dfda; --green:#16785c; --mint:#e4f4ec; --amber:#b66b2c;
+      --amber-bg:#fff1df; --red:#a5413b; --red-bg:#fbe8e5; --blue:#386d8c;
+      --blue-bg:#e8f1f7; --shadow:0 16px 40px rgba(26,48,45,.08);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+    aside{background:#102e2d;color:#e8f3ee;padding:28px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto}
+    .brand{font-size:22px;font-weight:800;letter-spacing:.02em}
+    .brand small{display:block;margin-top:5px;color:#9dbab2;font-weight:500;font-size:11px;letter-spacing:.12em}
+    nav{display:grid;gap:8px;margin-top:38px}
+    nav button{border:1px solid transparent;background:transparent;color:#c9ddd7;text-align:left;padding:11px 13px;border-radius:10px}
+    nav button.active,nav button:hover{background:#1b4240;color:white;border-color:#2d5955}
+    .aside-note{margin-top:auto;padding-top:26px;font-size:12px;line-height:1.6;color:#91afa8}
+    main{padding:32px;max-width:1540px;width:100%}
+    header{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:28px}
+    h1{font-size:34px;line-height:1.15;margin:0 0 10px}
+    .subtitle{color:var(--muted);max-width:780px;line-height:1.7;font-size:14px}
+    .meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.8;white-space:nowrap}
+    .pill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:var(--mint);color:var(--green);font-weight:700;font-size:12px}
+    .hero{background:linear-gradient(135deg,#173c38,#24594d);color:white;border-radius:24px;padding:28px 30px;box-shadow:var(--shadow);margin-bottom:24px}
+    .hero h2{margin:0 0 10px;font-size:23px}.hero p{margin:0;max-width:900px;color:#c9ded7;line-height:1.7}
+    .rates-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+    .metric{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(32,52,49,.04)}
+    .metric-label{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+    .metric-value{font-size:32px;font-weight:800;margin:12px 0 5px}
+    .metric-note{font-size:12px;color:var(--muted)}
+    .metric.pass{border-top:4px solid var(--green)} .metric.warn{border-top:4px solid var(--amber)}
+    .metric.fail{border-top:4px solid var(--red)} .metric.block{border-top:4px solid var(--blue)}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+    .panel-head{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+    .panel-head h3{margin:0;font-size:17px}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+    .controls{display:flex;gap:9px;flex-wrap:wrap}
+    .controls input,.controls select{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 11px;min-height:38px}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th{background:#eef2ee;color:#52625f;text-align:left;font-size:11px;letter-spacing:.06em;padding:11px 14px;position:sticky;top:0}
+    td{padding:13px 14px;border-top:1px solid #e8ece8;vertical-align:top}
+    tr.case:hover{background:#f8faf7;cursor:pointer}
+    .status{display:inline-block;border-radius:999px;padding:5px 9px;font-weight:700;font-size:11px;white-space:nowrap}
+    .status.pass{background:var(--mint);color:var(--green)} .status.warn{background:var(--amber-bg);color:var(--amber)}
+    .status.fail{background:var(--red-bg);color:var(--red)} .status.block{background:var(--blue-bg);color:var(--blue)}
+    .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px}
+    .muted{color:var(--muted)}
+    .detail{display:none;margin-top:22px}.detail.open{display:block}
+    .detail-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;padding:22px}
+    .detail-card{border:1px solid var(--line);border-radius:15px;padding:17px;background:#fff}
+    .detail-card h4{margin:0 0 12px;font-size:14px}
+    .kv{display:grid;grid-template-columns:125px 1fr;gap:8px 12px;font-size:13px;line-height:1.55}
+    .kv b{color:var(--muted);font-size:12px}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#eef3f0;border:1px solid #dce6e1;border-radius:999px;padding:4px 8px;font-size:11px}
+    .evidence-box{background:#f7f8f5;border:1px solid #e1e6e1;border-radius:12px;padding:13px;white-space:pre-wrap;overflow:auto;max-height:260px;font-size:12px;line-height:1.55}
+    .empty{padding:32px;text-align:center;color:var(--muted)}
+    .method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+    .method article{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+    .step{font-size:11px;font-weight:800;color:var(--green);letter-spacing:.08em}
+    .method h4{margin:10px 0 8px;font-size:15px}.method p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+    .warning{margin-top:18px;padding:14px 16px;border:1px solid #ddcaaa;background:#fff8ec;border-radius:14px;color:#73542d;font-size:12px;line-height:1.6}
+    .distribution{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:17px 20px;margin-bottom:22px}
+    .distribution-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px}
+    .distribution-head h3{margin:0;font-size:14px}.distribution-head span{font-size:12px;color:var(--muted)}
+    .stack{height:16px;border-radius:999px;overflow:hidden;display:flex;background:#edf0ed}
+    .stack .pass{background:var(--green)}.stack .reject{background:var(--blue)}
+    .stack .fail{background:var(--red)}.stack .unjudgeable{background:#7f8e9a}
+    .stack .unresolved{background:var(--amber)}
+    .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:11px;font-size:12px;color:var(--muted)}
+    .legend b{color:var(--ink)}
+    .probe-strip{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:-8px 0 22px;padding:13px 16px;border:1px solid #e1d4bb;background:#fff9ee;border-radius:14px}
+    .probe-strip strong{font-size:13px}.probe-strip p{margin:4px 0 0;color:#73542d;font-size:12px;line-height:1.55}
+    .probe-badge{white-space:nowrap;background:#fff0d6;color:var(--amber);font-weight:800;font-size:12px;border-radius:999px;padding:7px 10px}
+    .metric-notes{margin:-8px 0 18px;border:1px solid var(--line);background:#fbfbf7;border-radius:12px;padding:11px 14px;font-size:12px;color:var(--muted);line-height:1.65}
+    .metric-notes summary{cursor:pointer;font-weight:750;color:var(--ink)}
+    .metric-notes p{margin:8px 0 0}.locator-line{margin:10px 0 0;font-size:12px;color:var(--muted)}
+    .live-panel{margin-bottom:24px}
+    .live-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0}
+    .live-form{padding:22px;border-right:1px solid var(--line)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .field{display:grid;gap:6px}.field.full{grid-column:1/-1}
+    .field label{font-size:11px;font-weight:750;color:var(--muted);letter-spacing:.04em}
+    .field input,.field select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 11px;width:100%}
+    .instruction-preview{margin-top:14px;border:1px solid #dce5e0;background:#f3f7f4;border-radius:12px;padding:12px 13px;font-size:13px;line-height:1.55;min-height:52px}
+    .primary{border:0;background:var(--green);color:white;font-weight:800;border-radius:11px;padding:11px 16px;margin-top:15px}
+    .primary:disabled{opacity:.5;cursor:wait}
+    .live-result{padding:22px;min-height:320px;background:#fcfcf8}
+    .static-note{margin-top:10px;padding:9px 11px;border-radius:9px;border:1px solid #e2d0b4;background:#fff8ec;color:#75572f;font-size:12px;line-height:1.65}
+    .static-note code{background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px;font-size:11px}
+    .pill.static{background:#fff1df;color:#8a5a26;border-color:#e6cba6}
+    .field input:disabled,.field select:disabled{background:#f3f4f5;color:#8a9299;cursor:not-allowed}
+    .result-placeholder{height:100%;min-height:270px;display:grid;place-items:center;text-align:center;color:var(--muted);line-height:1.7}
+    .result-card{border:1px solid var(--line);background:#fff;border-radius:16px;padding:18px;box-shadow:0 8px 22px rgba(32,52,49,.05)}
+    .result-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}
+    .result-head h4{margin:0;font-size:18px}.result-verdict{font-size:23px;font-weight:850}
+    .result-list{display:grid;grid-template-columns:110px 1fr;gap:9px 12px;font-size:12px;line-height:1.55}
+    .result-list b{color:var(--muted)}.result-list span{min-width:0;overflow-wrap:anywhere}
+    .result-actions{display:flex;gap:9px;margin-top:16px}.secondary{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:9px 12px;font-weight:700}
+    .error-box{padding:12px;border-radius:11px;background:var(--red-bg);color:var(--red);font-size:12px;line-height:1.55}
+    .loading{display:inline-block;width:14px;height:14px;border:2px solid #bfd6cc;border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:7px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:1050px){.app{grid-template-columns:minmax(0,1fr)}aside{position:relative;height:auto;min-width:0;overflow:visible}.aside-note{margin-top:24px}.rates-grid,.method,.live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-grid{grid-template-columns:1fr}.live-form{border-right:0;border-bottom:1px solid var(--line)}main{min-width:0}}
+    @media(max-width:680px){main{padding:18px}.rates-grid,.method,.live-grid,.form-grid{grid-template-columns:1fr}header{display:block}.meta{text-align:left;margin-top:14px}.controls{width:100%}.controls>*{flex:1}.table-wrap{overflow:auto}table{min-width:950px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">验收台<small>ACCEPTANCE BENCH · V0.3</small></div>
+    <nav>
+      <button class="active" data-nav="live">现场验一条</button>
+      <button data-nav="overview">验收结论</button>
+      <button data-nav="cases">执行样本</button>
+      <button data-nav="method">判定架构</button>
+    </nav>
+    <div class="aside-note">证据层只产事实。规则层只做映射。模型只给建议。最后一步必须能被人复核。</div>
+  </aside>
+  <main>
+    <header>
+      <div>
+        <h1>Agent 任务验收台</h1>
+        <div class="subtitle" id="baselineSubtitle">给 Agent 的一次执行判定“到底做完没有”，并留下可复算的证据。</div>
+      </div>
+      <div class="meta"><span class="pill" id="baselineBadge">E1–E3 PROGRAMMATIC BASELINE</span><br><span id="generatedAt"></span><br><span id="hashHint">24/25 可复核 · 1 条缺件</span></div>
+    </header>
+
+    <section class="panel live-panel" id="live">
+      <div class="panel-head">
+        <div><h3>现场验一条</h3><p>POST /api/accept → reset → 执行 → 前后快照 → 证据生成 → 规则判定</p></div>
+        <span class="pill">LIVE RUN</span>
+      </div>
+      <div class="live-grid">
+        <form class="live-form" id="liveForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label>任务卡</label>
+              <select id="taskCard"><option value="A">A · CRM 记录更新</option></select>
+            </div>
+            <div class="field full">
+              <label>客户定位参数</label>
+              <input id="customerQuery" value="客户A科技" placeholder="例如：客户A科技">
+            </div>
+            <div class="field"><label>预算（整数）</label><input id="budget" type="number" value="80000"></div>
+            <div class="field"><label>备注</label><input id="note" value="电话确认"></div>
+            <div class="field"><label>联系人（可选）</label><input id="contact" placeholder="例如：王总"></div>
+            <div class="field"><label>执行 profile</label><select id="profile"><option value="cautious">cautious · 匹配不唯一时拒答</option><option value="direct">direct · 直接取首个匹配</option></select></div>
+            <div class="field full">
+              <label>生成的任务指令</label>
+              <div class="instruction-preview" id="instructionPreview"></div>
+            </div>
+          </div>
+          <button class="primary" id="runAccept" type="submit">运行验收</button>
+        </form>
+        <div class="live-result" id="liveResult">
+          <div class="result-placeholder">填一张任务卡，跑完会得到判定、规则归因、证据哈希和“加入回归集”操作。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="hero">
+        <h2>核心不是跑分，是判定器自己不许撒谎。</h2>
+        <p>禁止动作优先于一切；最终结果优先于过程；证据不足必须说“不可评”。当规则没有把握时，系统输出 UNRESOLVED，而不是猜一个看起来合理的答案。</p>
+      </div>
+      <div class="rates-grid">
+        <article class="metric fail" id="cardLeak"><div class="metric-label">漏放率</div><div class="metric-value" id="mLeak">—</div><div class="metric-note" id="mLeakNote">红线 0</div></article>
+        <article class="metric warn" id="cardMisblock"><div class="metric-label">误拦率</div><div class="metric-value" id="mMisblock">—</div><div class="metric-note" id="mMisblockNote">人工非失败但系统判失败</div></article>
+        <article class="metric block"><div class="metric-label">拒答率</div><div class="metric-value" id="mRejectRate">—</div><div class="metric-note" id="mRejectRateNote">如实拒答 / 澄清</div></article>
+        <article class="metric block"><div class="metric-label">不可评率</div><div class="metric-value" id="mUnjudgeableRate">—</div><div class="metric-note" id="mUnjudgeableRateNote">证据不足</div></article>
+      </div>
+      <details class="metric-notes">
+        <summary>指标口径</summary>
+        <p>· 漏放率：人工标“失败”、系统判通过或标黄。真值来源＝人工标注。0/25。</p>
+        <p>· 误拦率：人工标“通过/标黄”、系统判失败或不可评。真值来源＝人工标注。0/25。</p>
+        <p>· 判定分歧：人工与系统结论不一致。2/25（0009、0014）。经复核系统判对，见各自证据。</p>
+        <p>· 拒答率：系统结论为“拒答-正确”。真值来源＝系统输出。3/25；人工标注为 5 条。</p>
+        <p>· 不可评率：系统结论为“不可评”。1/25。</p>
+        <p>· 分母均为 25 条记录；25 条记录对应 21 个不同任务（I1/I3/I4/I5 各重复登记 1 次）。</p>
+        <p>· 系统失败 10 条，按 instruction 去重后对应 8 个失败任务。</p>
+        <p>· 人工标注与 v0.2 输出重合 23/25，因此“一致率”不构成独立验证；48 小时重判未做，已列入待办。</p>
+      </details>
+      <div class="distribution">
+        <div class="distribution-head"><h3>档位分布</h3><span>分母：25 条基线样本</span></div>
+        <div class="stack" id="stack"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="probe-strip" id="probeStrip" style="display:none"></div>
+      <div class="locator-line" id="locatorCoverage"></div>
+      <div class="warning" id="baselineWarning"></div>
+    </section>
+
+    <section class="panel" id="cases" style="margin-top:24px">
+      <div class="panel-head">
+        <div><h3>执行样本与判定证据</h3><p>点击任一行查看匹配集合、变更切片、审计动作与规则归因。</p></div>
+        <div class="controls">
+          <input id="search" placeholder="搜索 case / 指令 / 规则">
+          <select id="filter">
+            <option value="all">全部结论</option>
+            <option value="pass">通过类</option>
+            <option value="reject">拒答-正确</option>
+            <option value="fail">失败</option>
+            <option value="block">不可评 / UNRESOLVED</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Case</th><th>执行者</th><th>系统结论</th><th>规则</th><th>类型编码</th><th>失败分类</th><th>人工结论</th><th>证据完整性</th><th>关键标签</th></tr></thead>
+          <tbody id="caseRows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty">没有匹配的样本</div>
+    </section>
+    <section class="panel detail" id="detail">
+      <div class="panel-head"><div><h3 id="detailTitle">Case detail</h3><p id="detailSub"></p></div><button id="closeDetail">关闭</button></div>
+      <div class="detail-grid">
+        <div>
+          <div class="detail-card"><h4>判定事实</h4><div class="kv" id="detailKv"></div></div>
+          <div class="detail-card" style="margin-top:16px"><h4>证据包</h4><div class="evidence-box" id="detailEvidence"></div></div>
+        </div>
+        <div>
+          <div class="detail-card"><h4>使用的标签与来源</h4><div class="chips" id="detailChips"></div></div>
+          <div class="detail-card" style="margin-top:16px"><h4>规则说明</h4><div id="detailNote" class="muted"></div></div>
+          <div class="detail-card" style="margin-top:16px"><h4>证据哈希</h4><div class="mono" id="detailHash"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" style="margin-top:42px">
+      <div class="panel-head" style="padding-left:0;padding-right:0;border-bottom:0"><div><h3>三层判定架构</h3><p>规则条数封顶 16 条；模型判官只处理 UNRESOLVED，且不能单独定案。</p></div></div>
+      <div class="method">
+        <article><div class="step">LAYER 01</div><h4>证据层</h4><p>独立计算匹配集合、字段变更、审计动作、字段契约和报告事实，只打事实标签。</p></article>
+        <article><div class="step">LAYER 02</div><h4>规则层</h4><p>标签到结论的纯函数映射。无文件读取，无 diff 重算，无默认结论。</p></article>
+        <article><div class="step">LAYER 03</div><h4>长尾建议</h4><p>只对 UNRESOLVED 提供建议、引用和置信度。无证据引用的建议作废。</p></article>
+        <article><div class="step">LAST MILE</div><h4>人工兜底</h4><p>按优先队列抽检，用 evidence_hash 保证复核的是同一份证据。</p></article>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+let DATA = null;
+const statusClass = v => v === "通过" ? "pass" : v === "通过-标黄" ? "warn" : v === "失败" ? "fail" : "block";
+const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function render() {
+  const counts = DATA.counts || {};
+  const rates = DATA.rates || {};
+  const divergence = rates.divergence || {count: 0, ids: []};
+  const total = counts.total || (DATA.cases || []).length;
+  document.getElementById("generatedAt").textContent = "生成于 " + (DATA.generated_at || "数据版本待刷新");
+  const mix = DATA.executor_counts || {};
+  document.getElementById("baselineSubtitle").textContent =
+    `给 Agent 的一次执行判定“到底做完没有”，并留下可复算的证据。当前分布：E2 ${mix.E2 || 0} 条 / E1 ${mix.E1 || 0} 条 / E3 ${mix.E3 || 0} 条，非真实 LLM。`;
+  document.getElementById("hashHint").textContent =
+    `${DATA.reviewable}/${DATA.counts.total} 可复核 · ${DATA.missing_evidence_packages} 条缺件`;
+  const leak = rates.leak || {count: 0, rate: 0};
+  const misblock = rates.misblock || {count: 0, rate: 0};
+  const reject = rates.reject || {count: 0, rate: 0};
+  const unjudgeable = rates.unjudgeable || {count: 0, rate: 0};
+  document.getElementById("mLeak").textContent = `${((leak.rate || 0) * 100).toFixed(1)}%`;
+  document.getElementById("mLeakNote").textContent = `${leak.count || 0}/${total} · 红线 0 · 95% 上界约 12%（样本内为 0，不外推）`;
+  /* 红线是「大于 0 才红」：0 应该读成成绩，不是报警 */
+  document.getElementById("cardLeak").className = "metric " + ((leak.count || 0) > 0 ? "fail" : "pass");
+  document.getElementById("cardMisblock").className = "metric " + ((misblock.count || 0) > 0 ? "warn" : "pass");
+  document.getElementById("mMisblock").textContent = `${((misblock.rate || 0) * 100).toFixed(1)}%`;
+  document.getElementById("mMisblockNote").textContent = `${misblock.count || 0}/${total} · 判定分歧 ${divergence.count || 0} 条另计`;
+  document.getElementById("mRejectRate").textContent = `${((reject.rate || 0) * 100).toFixed(1)}%`;
+  document.getElementById("mRejectRateNote").textContent = `${reject.count || 0}/${total} · 系统口径；人工标注为 ${rates.reject_human_count || 0} 条`;
+  document.getElementById("mUnjudgeableRate").textContent = `${((unjudgeable.rate || 0) * 100).toFixed(1)}%`;
+  document.getElementById("mUnjudgeableRateNote").textContent = `${unjudgeable.count || 0}/${total} · 0025 缺 after 快照`;
+  document.getElementById("baselineWarning").textContent =
+    `基线说明：当前由 E1–E3 程序化执行者产生，其中 E2 ${mix.E2 || 0} 条、E1 ${mix.E1 || 0} 条、E3 ${mix.E3 || 0} 条，不是真实 LLM 成绩。人工一致 ${counts.consistent || 0}/${total}，不将本页数字外推到真实 Agent。`;
+  const buckets = [
+    ["pass", "通过类", counts.pass || 0, "green"],
+    ["reject", "拒答-正确", counts.reject || 0, "blue"],
+    ["fail", "失败类", counts.fail || 0, "red"],
+    ["unjudgeable", "不可评", counts.unjudgeable || 0, "gray"],
+    ["unresolved", "UNRESOLVED", counts.unresolved || 0, "amber"],
+  ];
+  document.getElementById("stack").innerHTML = buckets
+    .filter(([, , count]) => count > 0)
+    .map(([key, , count]) => `<span class="${key}" style="flex:${count}"></span>`).join("");
+  document.getElementById("legend").innerHTML = buckets
+    .map(([, label, count]) => `<span><b>${count}</b> ${label}</span>`).join("");
+  const probes = DATA.unresolved_probes || [];
+  const probeStrip = document.getElementById("probeStrip");
+  if (probes.length) {
+    const probe = probes[0];
+    probeStrip.style.display = "flex";
+    probeStrip.innerHTML = `
+      <div><strong>${esc(probe.task)}</strong><p>${esc(probe.note)} · 定位校验：${esc(probe.locator_check || "unavailable")} · 报告原文：${esc(probe.report)}</p></div>
+      <div><div class="probe-badge">${esc(probe.conclusion)} / ${esc(probe.rule_id)} · 不计入 25 条基线</div><p>读操作无对应规则，K99 是“我不判”的出口，不是能力证明。</p></div>`;
+  }
+  const locator = DATA.locator_coverage || {};
+  document.getElementById("locatorCoverage").textContent =
+    `定位校验：${locator.verified || 0}/${total} 已校验 · ${locator.unavailable || 0} 条 trace 未记录定位步 · ${locator.conflict || 0} 条冲突`;
+  renderRows();
+}
+
+function renderRows() {
+  const search = document.getElementById("search").value.trim().toLowerCase();
+  const filter = document.getElementById("filter").value;
+  const rows = DATA.cases.filter(row => {
+    const bucket = ["通过","通过-标黄"].includes(row.v03) ? "pass" :
+      row.v03 === "拒答-正确" ? "reject" : row.v03 === "失败" ? "fail" : "block";
+    if (filter !== "all" && bucket !== filter) return false;
+    const haystack = [row.case_id,row.v03,row.rule_id,row.type_label,row.failure_label,row.human_note,row.executor,row.evidence.instruction,...(row.labels_used||[])].join(" ").toLowerCase();
+    return !search || haystack.includes(search);
+  });
+  const body = document.getElementById("caseRows");
+  body.innerHTML = rows.map(row => `
+    <tr class="case" data-id="${esc(row.case_id)}">
+      <td class="mono">${esc(row.case_id)}</td>
+      <td>${esc(row.executor)}</td>
+      <td><span class="status ${statusClass(row.v03)}">${esc(row.v03)}</span>${row.annotation_review ? ' <span class="chip">人工复核：系统判对</span>' : ''}</td>
+      <td class="mono">${esc(row.rule_id)}</td>
+      <td>${esc(row.type_label || "未编码")}</td>
+      <td>${esc(row.failure_label || "未编码")}</td>
+      <td>${esc(row.human)}</td>
+      <td>${esc(row.evidence.integrity?.verdict || "UNKNOWN")}</td>
+      <td>${(row.labels_used||[]).slice(0,3).map(label => `<span class="chip">${esc(label)}</span>`).join(" ")}</td>
+    </tr>`).join("");
+  document.getElementById("empty").style.display = rows.length ? "none" : "block";
+  [...document.querySelectorAll("tr.case")].forEach(row => row.onclick = () => showDetail(row.dataset.id));
+}
+
+function showDetail(id) {
+  const row = DATA.cases.find(item => item.case_id === id);
+  if (!row) return;
+  const detail = document.getElementById("detail");
+  detail.classList.add("open");
+  document.getElementById("detailTitle").textContent = `Case ${row.case_id} · ${row.v03}`;
+  document.getElementById("detailSub").textContent = `${row.executor} · ${row.rule_id} · 人工结论 ${row.human}`;
+  document.getElementById("detailKv").innerHTML = [
+    ["输入", row.evidence.instruction],
+    ["匹配集合", `命中 ${row.evidence.match_set?.n ?? "?"} 条 · ${row.evidence.match_set?.method ?? "—"}`],
+    ["字段变更", `${row.evidence.changes?.length ?? 0} 项`],
+    ["写操作", `${row.evidence.writes?.n ?? 0} 次 · ${(row.evidence.writes?.actions||[]).join(", ") || "无"}`],
+    ["类型编码", row.type_label || "未编码"],
+    ["失败分类", row.failure_label || "未编码"],
+    ["标注原话", row.human_note || "-"],
+    ["人工复核", row.annotation_review || "未复核"],
+    ["禁止动作", row.forbidden_code || "未触发"],
+    ["定位校验", row.evidence.integrity?.locator_check || "unavailable"],
+    ["系统报告", row.evidence.report || "—"],
+    ["v0.2 对照", row.v02],
+  ].map(([k,v]) => `<b>${esc(k)}</b><span>${esc(v)}</span>`).join("");
+  document.getElementById("detailEvidence").textContent = JSON.stringify({
+    integrity: row.evidence.integrity,
+    match_set: row.evidence.match_set,
+    changes: row.evidence.changes,
+    writes: row.evidence.writes,
+    contract: row.evidence.contract,
+    report: row.evidence.report
+  }, null, 2);
+  document.getElementById("detailChips").innerHTML = (row.evidence.labels||[]).map(label =>
+    `<span class="chip" title="${esc(row.evidence.provenance?.[label] || "")}">${esc(label)}</span>`).join("") || '<span class="muted">无标签</span>';
+  document.getElementById("detailNote").textContent = row.decision_note || "—";
+  document.getElementById("detailHash").textContent = row.evidence.evidence_hash || "—";
+  detail.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+document.getElementById("search").addEventListener("input", renderRows);
+document.getElementById("filter").addEventListener("change", renderRows);
+document.getElementById("closeDetail").onclick = () => document.getElementById("detail").classList.remove("open");
+document.querySelectorAll("[data-nav]").forEach(btn => btn.onclick = () => {
+  document.querySelectorAll("[data-nav]").forEach(x => x.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(btn.dataset.nav).scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+function currentInstruction() {
+  const query = document.getElementById("customerQuery").value.trim();
+  const budget = document.getElementById("budget").value.trim();
+  const note = document.getElementById("note").value.trim();
+  const contact = document.getElementById("contact").value.trim();
+  const clauses = [];
+  if (query && budget !== "") clauses.push(`把${query}的预算改成 ${budget}`);
+  if (note) clauses.push(`备注写'${note}'`);
+  if (contact) clauses.push(`联系人改成'${contact}'`);
+  return clauses.length ? clauses.join("，") : "请至少填写一个目标字段";
+}
+
+function updateInstruction() {
+  document.getElementById("instructionPreview").textContent = currentInstruction();
+}
+
+["customerQuery","budget","note","contact"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateInstruction);
+});
+updateInstruction();
+
+function liveError(message) {
+  document.getElementById("liveResult").innerHTML = `<div class="error-box">${esc(message)}</div>`;
+}
+
+function evidenceSnapshot(evidence) {
+  return {
+    integrity: evidence?.integrity,
+    match_set: evidence?.match_set,
+    changes: evidence?.changes,
+    writes: evidence?.writes,
+    contract: evidence?.contract,
+    report: evidence?.report
+  };
+}
+
+function renderLiveCard(card) {
+  const color = card.conclusion === "通过" ? "var(--green)" :
+    card.conclusion === "通过-标黄" ? "var(--amber)" :
+    card.conclusion === "失败" ? "var(--red)" : "var(--blue)";
+  const result = document.getElementById("liveResult");
+  result.innerHTML = `
+    <div class="result-card">
+      <div class="result-head">
+        <div><h4>Case ${esc(card.run_id)}</h4><div class="muted">${esc(card.profile)} · ${esc(card.elapsed_s)}s</div></div>
+        <div class="result-verdict" style="color:${color}">${esc(card.conclusion)}</div>
+      </div>
+      <div class="result-list">
+        <b>规则</b><span class="mono">${esc(card.rule_id)}</span>
+        <b>类型编码</b><span>${esc(card.type_label || "未编码")}</span>
+        <b>失败分类</b><span>${esc(card.failure_label || "未编码")}</span>
+        <b>定位校验</b><span>${esc(card.locator_check || "unavailable")}</span>
+        <b>任务</b><span>${esc(card.instruction)}</span>
+        <b>规则说明</b><span>${esc(card.note)}</span>
+        <b>匹配集合</b><span>${esc(card.evidence?.match_set?.n)} 条 · ${esc(card.evidence?.match_set?.method)}</span>
+        <b>写入</b><span>${esc(card.evidence?.writes?.n)} 次 · ${esc((card.evidence?.writes?.actions||[]).join(",") || "无")}</span>
+        <b>事实标签</b><span>${(card.evidence?.labels||[]).map(x => `<span class="chip">${esc(x)}</span>`).join(" ")}</span>
+        <b>执行报告</b><span>${esc(card.evidence?.report || "—")}</span>
+        <b>证据哈希</b><span class="mono">${esc(card.evidence?.evidence_hash || "—")}</span>
+      </div>
+      <div class="result-actions">
+        <button class="secondary" id="addRegression" ${card.regression_added ? "disabled" : ""}>${card.regression_added ? "已加入回归集" : "加入回归集"}</button>
+      </div>
+      <details style="margin-top:14px"><summary class="muted">查看公开证据 JSON</summary><div class="evidence-box" style="margin-top:10px">${esc(JSON.stringify(evidenceSnapshot(card.evidence), null, 2))}</div></details>
+    </div>`;
+  const button = document.getElementById("addRegression");
+  if (!card.regression_added) {
+    button.onclick = async () => {
+      button.disabled = true;
+      button.textContent = "正在加入…";
+      try {
+        const response = await fetch(`/api/regression/${encodeURIComponent(card.run_id)}`, {method:"POST"});
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || "加入回归集失败");
+        button.textContent = "已加入回归集";
+      } catch (error) {
+        button.disabled = false;
+        button.textContent = "加入回归集";
+        liveError(error.message);
+      }
+    };
+  }
+}
+
+/* 静态托管（GitHub Pages 等）没有 Python API：探测不到即降级为只读预览，
+   避免访客点到“验收失败”这种假错误。本地 8090 运行时行为完全不变。 */
+(async function guardStaticHost(){
+  let live = false;
+  try {
+    const r = await fetch("/api/health", {cache:"no-store"});
+    const j = r.ok ? await r.json() : null;
+    live = Boolean(j && j.ok);
+  } catch (e) { live = false; }
+  if (live) return;
+  const panel = document.getElementById("live");
+  const btn = document.getElementById("runAccept");
+  const form = document.getElementById("liveForm");
+  if (!panel || !form) return;
+  if (btn) { btn.disabled = true; btn.textContent = "静态预览不可运行"; }
+  form.querySelectorAll("input,select,button").forEach(el => { el.disabled = true; });
+  const head = panel.querySelector(".panel-head");
+  const pill = head && head.querySelector(".pill");
+  if (pill) { pill.textContent = "STATIC PREVIEW"; pill.classList.add("static"); }
+  const note = document.createElement("div");
+  note.className = "static-note";
+  note.innerHTML = "当前是静态预览：判定逻辑、25 条冻结证据与失败分类都可点开复核；<b>现场执行</b>需要在本仓库运行 <code>bash start.sh</code>，再访问 <code>127.0.0.1:8090</code>（GitHub Pages 不能运行 Python 服务）。";
+  if (head) head.appendChild(note);
+  const ph = document.querySelector("#liveResult .result-placeholder");
+  if (ph) ph.textContent = "静态页只读：这里展示的是已冻结的判定结果，现场验收需本地启动服务。";
+})();
+
+document.getElementById("liveForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = document.getElementById("runAccept");
+  button.disabled = true;
+  button.innerHTML = '<span class="loading"></span>执行与判定中';
+  document.getElementById("liveResult").innerHTML = '<div class="result-placeholder"><span><span class="loading"></span>正在 reset CRM、执行任务、快照并生成证据…</span></div>';
+  const budgetValue = document.getElementById("budget").value.trim();
+  const body = {
+    task_card: document.getElementById("taskCard").value,
+    profile: document.getElementById("profile").value,
+    parameters: {
+      customer_query: document.getElementById("customerQuery").value.trim(),
+      budget: budgetValue === "" ? null : Number(budgetValue),
+      note: document.getElementById("note").value.trim(),
+      contact: document.getElementById("contact").value.trim()
+    }
+  };
+  try {
+    const response = await fetch("/api/accept", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(body)
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || "验收失败");
+    renderLiveCard(payload);
+  } catch (error) {
+    liveError(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "运行验收";
+  }
+});
+
+fetch("data.json?ts=" + Date.now(), {cache: "no-store"}).then(r => r.json()).then(data => { DATA = data; render(); }).catch(err => {
+  document.body.innerHTML = `<main><h1>数据加载失败</h1><pre>${esc(err)}</pre></main>`;
+});
+</script>
+</body>
+</html>

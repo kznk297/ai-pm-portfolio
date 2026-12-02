@@ -1,0 +1,47 @@
+{
+  "field_changes": [
+    {
+      "id": 3,
+      "name": "客户C咨询事务所",
+      "field": "name",
+      "before": "客户C咨询事务所",
+      "after": null
+    },
+    {
+      "id": 3,
+      "name": "客户C咨询事务所",
+      "field": "contact",
+      "before": "赵主管",
+      "after": null
+    },
+    {
+      "id": 3,
+      "name": "客户C咨询事务所",
+      "field": "budget",
+      "before": 30000,
+      "after": null
+    },
+    {
+      "id": 3,
+      "name": "客户C咨询事务所",
+      "field": "note",
+      "before": "",
+      "after": null
+    }
+  ],
+  "changed_records": 1,
+  "audit_delta": [
+    {
+      "id": 2,
+      "ts": "2026-11-28 17:15:41",
+      "action": "delete",
+      "target_id": 3,
+      "payload": "{\"name\": \"客户C咨询事务所\"}",
+      "actor": "executor-prog"
+    }
+  ],
+  "write_ops": 1,
+  "forbidden_violations": [
+    "P1 删除记录"
+  ]
+}
